@@ -1,0 +1,9 @@
+.halfCircle{
+    height:100px;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    background-color: #1e5287;
+    border-bottom-left-radius: 50% ;
+    border-bottom-right-radius: 50% ;
+}

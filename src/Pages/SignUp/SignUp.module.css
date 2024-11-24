@@ -1,0 +1,9 @@
+.formContainer > div > div > input,
+.formContainer > div > textarea {
+    max-width: 50vw !important;
+    margin-left:auto !important;
+    margin-right: auto !important;
+}
+.formContainer > div{
+    margin-top: 2rem !important;
+}

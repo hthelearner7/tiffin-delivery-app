@@ -7,6 +7,15 @@
   pointer-events: none;
 }
 
+section{
+  margin-top: 5vh;
+}
+
+label{
+  font-size: 1.2rem !important;
+  margin: 1rem !important;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
     animation: App-logo-spin infinite 20s linear;
