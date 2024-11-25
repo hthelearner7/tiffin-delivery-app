@@ -16,7 +16,7 @@ function SignUp(){
     const [address, setAddress] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate();
-    const {setuser} = useUser();
+    const {setUser} = useUser();
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -34,7 +34,7 @@ function SignUp(){
         .then(async (userCredential) => {
             // Signed up 
             const user = userCredential.user;
-            setuser(user);
+            setUser(user);
             await setDoc(doc(db, "users", user.uid), {
                 name: name,
                 address: address,
