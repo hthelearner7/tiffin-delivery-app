@@ -6,13 +6,11 @@ import { useUser } from '../../Contexts/userContext';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../Firebase/Firebaseinit';
 function Navbar(){
-    const {user, setUser} = useUser();
+    const {user} = useUser();
 
-    const handleAuthClick =async ()=>{
+    const handleAuthClick = ()=>{
         if(user){
-            signOut(auth).then(()=>{
-                setUser(null);
-            })
+            signOut(auth);
         }
     }
 

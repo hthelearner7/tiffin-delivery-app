@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from '../../Firebase/Firebaseinit';
 import { Link, useNavigate } from 'react-router-dom';
@@ -8,25 +8,26 @@ function SignIn(){
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
-    const {setUser} = useUser();
+    const {user} = useUser;
 
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log('Sign In:', { email, password });
         signInWithEmailAndPassword(auth, email, password)
         .then((userCredential) => {
-            // Signed in 
-            const user = userCredential.user;
-            setUser(user);
             navigate('/');
-            // ...
         })
         .catch((error) => {
             const errorCode = error.code;
             const errorMessage = error.message;
+            console.log(errorCode,errorMessage);
         });
-        // Add logic for authentication here
     };
+
+    useEffect(()=>{
+        if(user)navigate('/')
+    },[user,navigate])
+
     return (
         <Container style={{ maxWidth: '500px', marginTop: '5em'}}>
             <Segment raised style={{padding:'5rem'}} >

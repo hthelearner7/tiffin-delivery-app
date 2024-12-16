@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth, db } from '../../Firebase/Firebaseinit';
 import { doc, setDoc } from "firebase/firestore";
@@ -16,7 +16,7 @@ function SignUp(){
     const [address, setAddress] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate();
-    const {setuser} = useUser();
+    const {user} = useUser();
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -34,7 +34,6 @@ function SignUp(){
         .then(async (userCredential) => {
             // Signed up 
             const user = userCredential.user;
-            setuser(user);
             await setDoc(doc(db, "users", user.uid), {
                 name: name,
                 address: address,
@@ -43,18 +42,17 @@ function SignUp(){
                 email: email,
               });
         
-              alert("User signed up successfully!");
-            console.log(user);
-            navigate('/');
-            // ...
         })
         .catch((error) => {
             const errorCode = error.code;
             const errorMessage = error.message;
             console.log(errorCode,errorMessage)
-            // ..
         });
     };
+
+    useEffect(()=>{
+        if(user)navigate('/')
+    },[user,navigate])
 
     return (
         <Container style={{ maxWidth: '500px', marginTop: '5em' }}>

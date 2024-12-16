@@ -1,0 +1,33 @@
+.accountsPageContainer {
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+.profileHeader {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.profilePicture {
+    width: 100px;
+    height: 100px;
+    background-color: #4CAF50; /* Green */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+}
+
+.userDetails {
+    color: #333;
+    font-size: 1.1rem;
+    margin: 5px 0;
+}
+
+.optionsGrid .button {
+    margin: 10px 0;
+}
+    
