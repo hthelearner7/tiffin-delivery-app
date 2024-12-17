@@ -14,7 +14,7 @@ import SignIn from "./Pages/SignIn/SignIn";
 import SignUp from "./Pages/SignUp/SignUp";
 import { useUser } from "./Contexts/userContext";
 import AboutUs from "./Pages/AboutUs/AboutUs";
-import MenuHolder3 from "./Components/Menu/MenuHolder3";
+import MenuHolder from "./Components/Menu/MenuHolder";
 
 function App() {
     const { user } = useUser();
@@ -39,7 +39,7 @@ function App() {
                     children: [
                         { path: "account", element: <Account /> },
                         { path: "explore", element: <ExploreTiffins /> },
-                        { path: "explore/menu", element: <MenuHolder3 /> },
+                        { path: "explore/menu", element: <MenuHolder /> },
                     ],
                 },
             ],
