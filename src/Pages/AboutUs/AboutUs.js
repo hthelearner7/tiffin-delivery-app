@@ -1,6 +1,5 @@
 import React from "react";
 import "./AboutUs.css";
-import WhyChooseUs from "../../Components/WhyChooseUs/WhyChooseUs";
 
 const AboutUs = () => {
     return (
@@ -40,7 +39,6 @@ const AboutUs = () => {
 
 
             {/* Features Section */}            
-            <WhyChooseUs />
 
 
 
