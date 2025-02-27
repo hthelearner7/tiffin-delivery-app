@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import MenuCard from "./MenuCard";
-
+import styles from "./MenuHolder.module.css";
 const MenuHolder = () => {
     const sampleMenu = [
         {
@@ -169,14 +169,16 @@ const MenuHolder = () => {
     );
 
     return (
-        <div style={styles.page}>
-            <header style={styles.header}>
-                <h1 style={styles.title}>Tiffin Provider Menu</h1>
-                <p style={styles.subtitle}>Explore our delicious offerings!</p>
-                <div style={styles.toggleContainer}>
+        <div className={styles.page}>
+            <header className={styles.header}>
+                <h1 className={styles.title}>Tiffin Provider Menu</h1>
+                <p className={styles.subtitle}>
+                    Explore our delicious offerings!
+                </p>
+                <div className={styles.toggleContainer}>
                     <button
+                        className={styles.toggleButton}
                         style={{
-                            ...styles.toggleButton,
                             backgroundColor: isLunchMenu ? "orange" : "#ddd",
 
                             fontWeight: isLunchMenu ? "bold" : "normal",
@@ -187,10 +189,9 @@ const MenuHolder = () => {
                         Lunch Menu
                     </button>
                     <button
+                        className={styles.toggleButton}
                         style={{
-                            ...styles.toggleButton,
                             backgroundColor: !isLunchMenu ? "orange" : "#ddd",
-
                             fontWeight: !isLunchMenu ? "bold" : "normal",
                             fontSize: !isLunchMenu ? "19px" : "16px",
                         }}
@@ -200,65 +201,17 @@ const MenuHolder = () => {
                     </button>
                 </div>
             </header>
-            <main style={styles.main}>
+            <main className={styles.main}>
                 {filteredMenu.length > 0 ? (
                     <MenuCard menu={filteredMenu} />
                 ) : (
-                    <p style={styles.emptyMessage}>
+                    <p className={styles.emptyMessage}>
                         No items available for this menu.
                     </p>
                 )}
             </main>
         </div>
     );
-};
-
-// Styles
-const styles = {
-    page: {
-        fontFamily: "Arial, sans-serif",
-        backgroundColor: "#f9f9f9",
-        padding: "20px",
-        color: "#333",
-    },
-    header: {
-        textAlign: "center",
-        marginBottom: "30px",
-    },
-    title: {
-        fontSize: "36px",
-        margin: "0",
-        color: "#333",
-    },
-    subtitle: {
-        fontSize: "16px",
-        margin: "10px 0 20px",
-        color: "#777",
-    },
-    toggleContainer: {
-        display: "flex",
-        justifyContent: "center",
-        gap: "10px",
-        marginBottom: "20px",
-    },
-    toggleButton: {
-        padding: "10px 20px",
-        border: "none",
-        cursor: "pointer",
-        fontSize: "16px",
-        color: "#fff",
-        borderRadius: "5px",
-        transition: "background-color 0.3s",
-    },
-    main: {
-        maxWidth: "1200px",
-        margin: "0 auto",
-    },
-    emptyMessage: {
-        textAlign: "center",
-        color: "#999",
-        fontSize: "18px",
-    },
 };
 
 export default MenuHolder;
