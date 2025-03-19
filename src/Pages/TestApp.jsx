@@ -1,6 +1,6 @@
 // src/components/TestApi.js
 import React, { useState } from "react";
-import { signUp, signIn, signOut } from "../services/authService";
+import { signUp, signIn, signOut, getUser } from "../services/authService";
 
 const TestApi = () => {
     const [email, setEmail] = useState("");
@@ -43,6 +43,14 @@ const TestApi = () => {
     const handleSignOut = async () => {
         try {
             const response = await signOut();
+        } catch (error) {
+            setMessage(error);
+        }
+    };
+
+    const handleGetUser = async () => {
+        try {
+            const response = await getUser();
         } catch (error) {
             setMessage(error);
         }
@@ -94,6 +102,7 @@ const TestApi = () => {
             <button onClick={handleSignUp}>Sign Up</button>
             <button onClick={handleSignIn}>Sign In</button>
             <button onClick={handleSignOut}>Sign Out</button>
+            <button onClick={handleGetUser}>Get User</button>
 
             {message && <div>{message.message}</div>}
         </div>
