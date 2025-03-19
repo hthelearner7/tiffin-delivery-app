@@ -15,6 +15,7 @@ import SignUp from "./Pages/SignUp/SignUp";
 import { useUser } from "./Contexts/userContext";
 import AboutUs from "./Pages/AboutUs/AboutUs";
 import MenuHolder from "./Components/Menu/MenuHolder";
+import TestApi from "./Pages/TestApp";
 
 function App() {
     const { user } = useUser();
@@ -32,6 +33,7 @@ function App() {
             children: [
                 { index: true, element: <Home /> },
                 { path: "signin", element: <SignIn /> },
+                { path: "testAuth", element: <TestApi /> },
                 { path: "signup", element: <SignUp /> },
                 { path: "about", element: <AboutUs /> },
                 {

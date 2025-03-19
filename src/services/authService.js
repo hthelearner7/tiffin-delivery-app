@@ -1,0 +1,42 @@
+// src/services/authService.js
+import axios from "axios";
+
+const API_URL = "http://localhost:4000/api/auth";
+
+// Sign Up API Call
+export const signUp = async (userData) => {
+    try {
+        const response = await axios.post(`${API_URL}/signup`, userData);
+        return response.data;
+    } catch (error) {
+        throw (
+            error.response.data.message || "Something went wrong during signup"
+        );
+    }
+};
+
+// Sign In API Call
+export const signIn = async (userData) => {
+    try {
+        const response = await axios.post(`${API_URL}/signin`, userData);
+        return response.data;
+    } catch (error) {
+        throw (
+            error.response.data.message || "Something went wrong during signin"
+        );
+    }
+};
+
+// Sign Out API Call
+export const signOut = async () => {
+    try {
+        const response = await axios.get(`${API_URL}/signout`, {
+            withCredentials: true,
+        });
+        return response.data;
+    } catch (error) {
+        throw (
+            error.response.data.message || "Something went wrong during signout"
+        );
+    }
+};
