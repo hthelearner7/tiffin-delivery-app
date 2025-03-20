@@ -1,7 +1,9 @@
-// src/services/authService.js
 import axios from "axios";
+import { logoutUser, setUser } from "../features/user/userSlice";
+import store from "../store";
 
 const API_URL = "http://localhost:4000/api/auth";
+const dispatch = store.dispatch;
 
 // 1. Sign Up API Call
 export const signUp = async (userData) => {
@@ -9,6 +11,7 @@ export const signUp = async (userData) => {
         const response = await axios.post(`${API_URL}/signup`, userData, {
             withCredentials: true,
         });
+        dispatch(setUser(response.data.user)); // Store user info in Redux
         return response.data;
     } catch (error) {
         throw (
@@ -23,6 +26,8 @@ export const signIn = async (userData) => {
         const response = await axios.post(`${API_URL}/signin`, userData, {
             withCredentials: true,
         });
+        // const dispatch = store.dispatch;
+        dispatch(setUser(response.data.user)); // Store user info in Redux
         return response.data;
     } catch (error) {
         throw (
@@ -37,6 +42,8 @@ export const signOut = async () => {
         const response = await axios.get(`${API_URL}/signout`, {
             withCredentials: true,
         });
+
+        dispatch(logoutUser());
         return response.data;
     } catch (error) {
         throw (
@@ -46,7 +53,7 @@ export const signOut = async () => {
 };
 
 // 4. getUser API
-export const getUser = async (userId) => {
+export const getUser = async () => {
     try {
         const response = await axios.get(`${API_URL}/user`, {
             withCredentials: true,

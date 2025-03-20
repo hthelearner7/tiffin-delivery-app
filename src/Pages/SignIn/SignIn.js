@@ -1,86 +1,101 @@
-import { useState, useEffect } from 'react';
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from '../../Firebase/Firebaseinit';
-import { Link, useNavigate } from 'react-router-dom';
-import { Container, Form, Button, Grid, Header, Segment } from 'semantic-ui-react';
-import { useUser } from '../../Contexts/userContext';
-function SignIn(){
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const navigate = useNavigate();
-    const {user} = useUser;
+import { useState, useEffect } from "react";
 
-    const handleSubmit = (e) => {
+import { Link, useNavigate } from "react-router-dom";
+import {
+    Container,
+    Form,
+    Button,
+    Grid,
+    Header,
+    Segment,
+} from "semantic-ui-react";
+
+import { signIn } from "../../services/authService";
+import { useDispatch, useSelector } from "react-redux";
+import { setLoading } from "../../features/user/userSlice";
+function SignIn() {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const navigate = useNavigate();
+    const { user } = useSelector((store) => store.user);
+
+    const dispatch = useDispatch();
+
+    const handleSignin = async (e) => {
+        dispatch(setLoading(true));
         e.preventDefault();
-        console.log('Sign In:', { email, password });
-        signInWithEmailAndPassword(auth, email, password)
-        .then((userCredential) => {
-            navigate('/');
-        })
-        .catch((error) => {
-            const errorCode = error.code;
-            const errorMessage = error.message;
-            console.log(errorCode,errorMessage);
-        });
+        // console.log("Sign In:", { email, password });
+
+        try {
+            const response = await signIn({ email, password });
+            if (response) {
+                navigate("/");
+                dispatch(setLoading(false));
+            }
+            // console.log(response.message);
+        } catch (error) {
+            console.error(error);
+            dispatch(setLoading(false));
+        }
     };
 
-    useEffect(()=>{
-        if(user)navigate('/')
-    },[user,navigate])
+    useEffect(() => {
+        if (user) navigate("/");
+    }, [user, navigate]);
 
     return (
-        <Container style={{ maxWidth: '500px', marginTop: '5em'}}>
-            <Segment raised style={{padding:'5rem'}} >
+        <Container style={{ maxWidth: "500px", marginTop: "5em" }}>
+            <Segment raised style={{ padding: "5rem" }}>
                 <Header as="h2" textAlign="center" color="blue">
-                Sign In to Trophos
+                    Sign In to Trophos
                 </Header>
-                <Form onSubmit={handleSubmit}>
-                <Form.Input
-                    label="Email"
-                    placeholder="Enter your email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    style={{
-                        maxWidth: '50vw',
-                        marginLeft:'auto',
-                        marginRight: 'auto'
-                    }}
-                />
-                <Form.Input
-                    label="Password"
-                    placeholder="Enter your password"
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    style={{
-                        maxWidth: '50vw',
-                        marginLeft:'auto',
-                        marginRight: 'auto'
-                    }}
-                />
-                <Button type="submit" color="blue" >
-                    Sign In
-                </Button>
+                <Form onSubmit={handleSignin}>
+                    <Form.Input
+                        label="Email"
+                        placeholder="Enter your email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        style={{
+                            maxWidth: "50vw",
+                            marginLeft: "auto",
+                            marginRight: "auto",
+                        }}
+                    />
+                    <Form.Input
+                        label="Password"
+                        placeholder="Enter your password"
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        required
+                        style={{
+                            maxWidth: "50vw",
+                            marginLeft: "auto",
+                            marginRight: "auto",
+                        }}
+                    />
+                    <Button type="submit" color="blue">
+                        Sign In
+                    </Button>
                 </Form>
-                <Grid centered style={{ marginTop: '1em' }}>
-                <Grid.Row style={{alignItems:'center'}} >
-                    <p style={{margin:'0'}} >Don't have an account?</p>
-                    <Link to="/signup" >
-                        <Button
-                        color="blue"
-                        basic
-                        style={{ marginLeft: '0.5em' }}
-                        >
-                        Sign Up
-                        </Button>
-                    </Link>
-                </Grid.Row>
+                <Grid centered style={{ marginTop: "1em" }}>
+                    <Grid.Row style={{ alignItems: "center" }}>
+                        <p style={{ margin: "0" }}>Don't have an account?</p>
+                        <Link to="/signup">
+                            <Button
+                                color="blue"
+                                basic
+                                style={{ marginLeft: "0.5em" }}
+                            >
+                                Sign Up
+                            </Button>
+                        </Link>
+                    </Grid.Row>
                 </Grid>
             </Segment>
         </Container>
-    )
+    );
 }
 export default SignIn;

@@ -12,13 +12,25 @@ import Account from "./Pages/Account/Account";
 import ExploreTiffins from "./Pages/ExploreTiffins/ExploreTiffins";
 import SignIn from "./Pages/SignIn/SignIn";
 import SignUp from "./Pages/SignUp/SignUp";
-import { useUser } from "./Contexts/userContext";
 import AboutUs from "./Pages/AboutUs/AboutUs";
 import MenuHolder from "./Components/Menu/MenuHolder";
 import TestApi from "./Pages/TestApp";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchUser, setLoading } from "./features/user/userSlice";
+import { useEffect } from "react";
+import LoaderComponent from "./utils/Loader";
 
 function App() {
-    const { user } = useUser();
+    const { user } = useSelector((store) => {
+        // console.log("state => ", state);
+
+        return store.user;
+    });
+    // console.log("user => ", user);
+
+    const dispatch = useDispatch();
+
+    const { isLoading } = useSelector((store) => store.user);
 
     const ProtectedRoute = () => {
         if (!user) {
@@ -47,6 +59,17 @@ function App() {
             ],
         },
     ]);
+
+    useEffect(() => {
+        dispatch(setLoading(true));
+        dispatch(fetchUser()); //* if user is already present
+        dispatch(setLoading(false));
+    }, []);
+
+    if (isLoading) {
+        return <LoaderComponent />;
+    }
+
     return (
         <div className="App">
             <RouterProvider router={router} />
