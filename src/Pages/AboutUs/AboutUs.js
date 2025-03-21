@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./AboutUs.module.css";
+import Footer from "../../Components/Footer/Footer";
 const AboutUs = () => {
     return (
         <div className={styles.aboutUsContainer}>
@@ -95,37 +96,7 @@ const AboutUs = () => {
             </section>
 
             {/* Footer Section */}
-            <footer className={styles.aboutUsFooter}>
-                <div className={styles.footerContent}>
-                    <h3>Contact Us</h3>
-                    <p>Email: support@trophos.com</p>
-                    <p>Phone: +91 .........</p>
-                    <div className={styles.socialIcons}>
-                        <a
-                            href="https://www.facebook.com"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Facebook
-                        </a>
-                        <a
-                            href="https://www.instagram.com"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Instagram
-                        </a>
-                        <a
-                            href="https://www.twitter.com"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Twitter
-                        </a>
-                    </div>
-                </div>
-                <p>© 2024 Tiffin Service. All Rights Reserved.</p>
-            </footer>
+            <Footer />
         </div>
     );
 };

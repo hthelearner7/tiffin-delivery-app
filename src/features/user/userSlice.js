@@ -1,12 +1,22 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { getUser } from "../../services/authService";
+import { callGetAllServiceProviderApi } from "../../services/customerService";
 
 const initialState = {
     user: null, // or {} if you want to use an object structure
     isAuthenticated: false,
     isLoading: false,
+    serviceProviders: [],
+    serviceProvidersLoaded: false,
     error: null,
 };
+
+export const fetchProviders = createAsyncThunk(
+    "providers/fetchProviders",
+    async () => {
+        return await callGetAllServiceProviderApi();
+    }
+);
 
 export const fetchUser = createAsyncThunk("user/fetchUser", async () => {
     const response = await getUser();
@@ -20,6 +30,8 @@ const userSlice = createSlice({
     initialState,
     reducers: {
         setUser: (state, action) => {
+            // console.log("state.isAuth => ", state.isAuthenticated);
+
             state.isLoading = true;
             state.user = action.payload;
             state.isAuthenticated = true;
@@ -29,6 +41,7 @@ const userSlice = createSlice({
         logoutUser: (state) => {
             state.user = null;
             state.isAuthenticated = false;
+            state.serviceProviders = [];
         },
         setError: (state, action) => {
             state.isLoading = false;
@@ -43,10 +56,23 @@ const userSlice = createSlice({
         builder
             .addCase(fetchUser.fulfilled, (state, action) => {
                 // console.log("action", action);
-
                 state.user = action.payload;
             })
             .addCase(fetchUser.rejected, (state, action) => {
+                state.error = action.error.message;
+            })
+            .addCase(fetchProviders.pending, (state) => {
+                state.serviceProvidersLoaded = false;
+                state.isLoading = true;
+            })
+            .addCase(fetchProviders.fulfilled, (state, action) => {
+                state.isLoading = false;
+                state.serviceProviders = action.payload;
+                state.serviceProvidersLoaded = true;
+            })
+            .addCase(fetchProviders.rejected, (state, action) => {
+                state.isLoading = false;
+                state.serviceProvidersLoaded = true;
                 state.error = action.error.message;
             });
     },

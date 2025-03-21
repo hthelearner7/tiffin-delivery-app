@@ -13,12 +13,13 @@ import ExploreTiffins from "./Pages/ExploreTiffins/ExploreTiffins";
 import SignIn from "./Pages/SignIn/SignIn";
 import SignUp from "./Pages/SignUp/SignUp";
 import AboutUs from "./Pages/AboutUs/AboutUs";
-import MenuHolder from "./Components/Menu/MenuHolder";
 import TestApi from "./Pages/TestApp";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchUser, setLoading } from "./features/user/userSlice";
 import { useEffect } from "react";
 import LoaderComponent from "./utils/Loader";
+import ProvidersList from "./Components/ServiceProvidersList/ServiceProvidersList";
+import ServiceProviderInfo from "./Components/Menu/ServiceProviderInfo";
 
 function App() {
     const { user } = useSelector((store) => {
@@ -45,7 +46,7 @@ function App() {
             children: [
                 { index: true, element: <Home /> },
                 { path: "signin", element: <SignIn /> },
-                { path: "testAuth", element: <TestApi /> },
+                { path: "testApis", element: <TestApi /> },
                 { path: "signup", element: <SignUp /> },
                 { path: "about", element: <AboutUs /> },
                 {
@@ -53,9 +54,13 @@ function App() {
                     children: [
                         { path: "account", element: <Account /> },
                         { path: "explore", element: <ExploreTiffins /> },
-                        { path: "explore/menu", element: <MenuHolder /> },
+                        {
+                            path: "explore/menu/:providerId",
+                            element: <ServiceProviderInfo />,
+                        },
                     ],
                 },
+                { path: "testing-explore", element: <ProvidersList /> },
             ],
         },
     ]);

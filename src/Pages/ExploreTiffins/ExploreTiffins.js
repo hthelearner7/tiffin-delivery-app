@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
     Container,
     Grid,
@@ -9,84 +9,128 @@ import {
     Header,
     Rating,
 } from "semantic-ui-react";
-import { serviceProviders } from "../../assets/data/componentData";
+// import { serviceProviders } from "../../assets/data/componentData";
 import styles from "./ExploreTiffins.module.css";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchProviders } from "../../features/user/userSlice";
+
 function ExploreTiffins() {
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const { serviceProviders, serviceProvidersLoaded, isLoading, error } =
+        useSelector((state) => state.user);
+    const [filterStatus, setFilterStatus] = useState(false);
     const [filteredProviders, setFilteredProviders] =
         useState(serviceProviders);
-    const navigate = useNavigate();
 
     const handleFilter = () => {
+        setFilterStatus(true);
         // Example filter: Only show providers with a rating >= 4.5
         const filtered = serviceProviders.filter(
-            (provider) => provider.rating >= 4.5
+            (provider) => provider.avgRating >= 4.5
         );
         setFilteredProviders(filtered);
+        // console.log("filteredProviders: ", filteredProviders);
     };
-    const handleMenuRouting = () => {
-        navigate("/explore/menu");
+
+    const handleRemoveFilter = () => {
+        setFilterStatus(false);
+        setFilteredProviders(serviceProviders);
     };
+
+    useEffect(() => {
+        if (!serviceProvidersLoaded) {
+            dispatch(fetchProviders());
+        }
+    }, [dispatch, serviceProvidersLoaded]);
+
+    if (isLoading) return <div>Loading...</div>;
+    if (error) return <div>Error: {error}</div>;
+
+    // console.log("providers => ", serviceProviders);
+
     return (
         <Container style={{ marginTop: "2em" }}>
             <Header as="h1" textAlign="center" style={{ color: "#1e5287" }}>
                 Explore Tiffins
             </Header>
-            <Button
-                color="blue"
-                onClick={handleFilter}
-                style={{ margin: "2rem" }}
-            >
-                <Icon name="filter" />
-                Filter
-            </Button>
-            <Grid>
-                {serviceProviders.map((provider) => (
-                    <Grid.Row key={provider.id}>
-                        <Grid.Column>
-                            <Card fluid className={styles.providerCard}>
-                                <Image
-                                    src={provider.image}
-                                    alt={provider.name}
-                                    wrapped
-                                    ui={false}
-                                />
-                                <Card.Content>
-                                    <Card.Header>{provider.name}</Card.Header>
-                                    <Card.Meta>
-                                        <span>
-                                            Avg Price: {provider.avgPrice}
-                                        </span>
-                                    </Card.Meta>
-                                    <Card.Description>
-                                        {provider.description}
-                                    </Card.Description>
-                                </Card.Content>
-                                <Card.Content extra>
-                                    <Rating
-                                        icon="star"
-                                        defaultRating={Math.round(
-                                            provider.rating
-                                        )}
-                                        maxRating={5}
-                                        disabled
-                                    />
-                                    <span style={{ marginLeft: "0.5em" }}>
-                                        {provider.rating.toFixed(1)}
-                                    </span>
-                                    <Button
-                                        color="orange"
-                                        floated="right"
-                                        onClick={ handleMenuRouting }
-                                    >
-                                        View Details
-                                    </Button>
-                                </Card.Content>
-                            </Card>
-                        </Grid.Column>
-                    </Grid.Row>
-                ))}
-            </Grid>
+            {!serviceProvidersLoaded ? (
+                <div>Loading...</div>
+            ) : serviceProviders.length === 0 ? (
+                <div>No service providers available in your area</div>
+            ) : (
+                <>
+                    <Button
+                        color={!filterStatus ? "blue" : "red"}
+                        onClick={
+                            !filterStatus ? handleFilter : handleRemoveFilter
+                        }
+                        style={{ margin: "2rem" }}
+                    >
+                        <Icon name="filter" />
+                        {!filterStatus ? "Rating Filter" : "Remove Filter"}
+                    </Button>
+
+                    <Grid>
+                        {filteredProviders.map((provider) => (
+                            <Grid.Row key={provider._id}>
+                                <Grid.Column>
+                                    <Card fluid className={styles.providerCard}>
+                                        <Image
+                                            src={provider.restaurantCoverUrl}
+                                            alt={provider.name}
+                                            wrapped
+                                            ui={false}
+                                        />
+                                        <Card.Content>
+                                            <Card.Header>
+                                                {provider.name}
+                                            </Card.Header>
+                                            <Card.Meta>
+                                                <span>
+                                                    Avg Price:{" "}
+                                                    {provider.avgPrice || 99}
+                                                </span>
+                                            </Card.Meta>
+                                            <Card.Description>
+                                                {provider.restaurantName ||
+                                                    "nullVal"}
+                                            </Card.Description>
+                                        </Card.Content>
+                                        <Card.Content extra>
+                                            <Rating
+                                                icon="star"
+                                                defaultRating={Math.round(
+                                                    provider.avgRating
+                                                )}
+                                                maxRating={5}
+                                                disabled
+                                            />
+                                            <span
+                                                style={{ marginLeft: "0.5em" }}
+                                            >
+                                                {provider.avgRating.toFixed(1)}
+                                            </span>
+                                            <Button
+                                                color="orange"
+                                                floated="right"
+                                                onClick={() => {
+                                                    navigate(
+                                                        `/explore/menu/${provider._id}`
+                                                    );
+                                                }}
+                                            >
+                                                View Details
+                                            </Button>
+                                        </Card.Content>
+                                    </Card>
+                                </Grid.Column>
+                            </Grid.Row>
+                        ))}
+                    </Grid>
+                </>
+            )}
         </Container>
     );
 }

@@ -1,6 +1,8 @@
 // src/components/TestApi.js
 import React, { useState } from "react";
 import { signUp, signIn, signOut, getUser } from "../services/authService";
+import { callRegisterServiceProviderApi } from "../services/serviceProviderService";
+import { callGetAllServiceProviderApi } from "../services/customerService";
 
 const TestApi = () => {
     const [email, setEmail] = useState("");
@@ -11,6 +13,32 @@ const TestApi = () => {
     const [phone, setPhone] = useState("");
     const [pincode, setPincode] = useState("");
     const [address, setAddress] = useState("");
+
+    const [restaurantName, setRestaurantName] = useState("");
+    const [avgRating, setAvgRating] = useState("");
+
+    const menu = {
+        lunch: [
+            {
+                dishName: "paneer bhurji",
+                dishImageUrl: "",
+            },
+            {
+                dishName: "dal makhhni",
+                dishImageUrl: "",
+            },
+        ],
+        dinner: [
+            {
+                dishName: "aloo sabji",
+                dishImageUrl: "",
+            },
+            {
+                dishName: "raita",
+                dishImageUrl: "",
+            },
+        ],
+    };
 
     const handleSignUp = async () => {
         try {
@@ -51,6 +79,33 @@ const TestApi = () => {
     const handleGetUser = async () => {
         try {
             const response = await getUser();
+        } catch (error) {
+            setMessage(error);
+        }
+    };
+
+    const handleRegisterService = async () => {
+        try {
+            const response = await callRegisterServiceProviderApi({
+                name,
+                address,
+                pincode,
+                phone,
+                email,
+                password,
+                restaurantName,
+                menu,
+                avgRating,
+            });
+            setMessage("Creation Successful: " + JSON.stringify(response));
+        } catch (error) {
+            setMessage(error.message);
+        }
+    };
+
+    const handleGetAllServiceProviders = async () => {
+        try {
+            const response = await callGetAllServiceProviderApi();
         } catch (error) {
             setMessage(error);
         }
@@ -97,12 +152,34 @@ const TestApi = () => {
                     value={pincode}
                     onChange={(e) => setPincode(e.target.value)}
                 />
+
+                <input
+                    type="text"
+                    placeholder="Avg. Rating"
+                    value={avgRating}
+                    onChange={(e) => setAvgRating(e.target.value)}
+                />
+
+                <input
+                    type="text"
+                    placeholder="restaurantName"
+                    value={restaurantName}
+                    onChange={(e) => setRestaurantName(e.target.value)}
+                />
             </div>
 
             <button onClick={handleSignUp}>Sign Up</button>
             <button onClick={handleSignIn}>Sign In</button>
             <button onClick={handleSignOut}>Sign Out</button>
             <button onClick={handleGetUser}>Get User</button>
+            <button onClick={handleRegisterService}>
+                Register Service Provider
+            </button>
+            <button onClick={handleGetAllServiceProviders}>
+                Get all service providers
+            </button>
+
+            <h2>Testing Create Service Api</h2>
 
             {message && <div>{message.message}</div>}
         </div>
