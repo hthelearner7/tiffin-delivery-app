@@ -32,9 +32,11 @@ function SignIn() {
                 navigate("/");
                 dispatch(setLoading(false));
             }
-            // console.log(response.message);
+            // console.log("signin res", response);
         } catch (error) {
             console.error(error);
+            dispatch(setLoading(false));
+        } finally {
             dispatch(setLoading(false));
         }
     };

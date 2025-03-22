@@ -58,7 +58,10 @@ function ExploreTiffins() {
             {!serviceProvidersLoaded ? (
                 <div>Loading...</div>
             ) : serviceProviders.length === 0 ? (
-                <div>No service providers available in your area</div>
+                <div>
+                    No service providers available in your area.Try Refreshing
+                    the page.
+                </div>
             ) : (
                 <>
                     <Button
@@ -73,8 +76,8 @@ function ExploreTiffins() {
                     </Button>
 
                     <Grid>
-                        {filteredProviders.map((provider) => (
-                            <Grid.Row key={provider._id}>
+                        {filteredProviders?.map((provider) => (
+                            <Grid.Row key={provider?._id}>
                                 <Grid.Column>
                                     <Card fluid className={styles.providerCard}>
                                         <Image
@@ -85,12 +88,12 @@ function ExploreTiffins() {
                                         />
                                         <Card.Content>
                                             <Card.Header>
-                                                {provider.name}
+                                                {provider?.name}
                                             </Card.Header>
                                             <Card.Meta>
                                                 <span>
                                                     Avg Price:{" "}
-                                                    {provider.avgPrice || 99}
+                                                    {provider?.avgPrice}
                                                 </span>
                                             </Card.Meta>
                                             <Card.Description>
@@ -110,7 +113,7 @@ function ExploreTiffins() {
                                             <span
                                                 style={{ marginLeft: "0.5em" }}
                                             >
-                                                {provider.avgRating.toFixed(1)}
+                                                {provider?.avgRating.toFixed(1)}
                                             </span>
                                             <Button
                                                 color="orange"

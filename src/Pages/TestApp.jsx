@@ -2,7 +2,10 @@
 import React, { useState } from "react";
 import { signUp, signIn, signOut, getUser } from "../services/authService";
 import { callRegisterServiceProviderApi } from "../services/serviceProviderService";
-import { callGetAllServiceProviderApi } from "../services/customerService";
+import {
+    callGetAllReviewsOfAServiceProvider,
+    callGetAllServiceProviderApi,
+} from "../services/customerService";
 
 const TestApi = () => {
     const [email, setEmail] = useState("");

@@ -19,15 +19,16 @@ import { fetchUser, setLoading } from "./features/user/userSlice";
 import { useEffect } from "react";
 import LoaderComponent from "./utils/Loader";
 import ProvidersList from "./Components/ServiceProvidersList/ServiceProvidersList";
-import ServiceProviderInfo from "./Components/Menu/ServiceProviderInfo";
+import ServiceProviderInfo from "./Components/ServiceProviderDetails/ServiceProviderInfo";
+import AddReview from "./Components/Reviews/AddReview";
 
 function App() {
     const { user } = useSelector((store) => {
-        // console.log("state => ", state);
+        // console.log("state => ", store.user);
 
         return store.user;
     });
-    // console.log("user => ", user);
+    console.log("user => ", user);
 
     const dispatch = useDispatch();
 
@@ -37,6 +38,8 @@ function App() {
         if (!user) {
             return <Navigate to="/signin" replace />;
         }
+        // console.log("user exists", user);
+
         return <Outlet />;
     };
 
@@ -60,7 +63,6 @@ function App() {
                         },
                     ],
                 },
-                { path: "testing-explore", element: <ProvidersList /> },
             ],
         },
     ]);
@@ -72,6 +74,8 @@ function App() {
     }, []);
 
     if (isLoading) {
+        // console.log("loading::app:true");
+
         return <LoaderComponent />;
     }
 

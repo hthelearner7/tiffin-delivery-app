@@ -1,0 +1,58 @@
+import React, { useState } from "react";
+import styles from "./AddReview.module.css";
+import { callAddReview } from "../../services/customerService";
+import { toast } from "react-toastify";
+
+const AddReview = ({ providerId }) => {
+    const [newReview, setNewReview] = useState("");
+    const [rating, setRating] = useState(0);
+
+    const handleAddReview = async () => {
+        if (newReview.trim() === "" || rating === 0) {
+            toast.info("Please enter a review and select a rating.");
+            return;
+        }
+
+        // Dispatch action or make an API call to save the review
+        callAddReview({ providerId, rating, reviewText: newReview });
+        console.log("Review submitted:", { newReview, rating });
+
+        // Clear the input fields
+        setNewReview("");
+        setRating(0);
+    };
+
+    const handleRating = (index) => {
+        setRating(index + 1); // Ratings are 1-indexed
+    };
+
+    return (
+        <div className={styles.addReviewSection}>
+            <h2 className={styles.heading}>Add Your Review</h2>
+            <div className={styles.ratingContainer}>
+                {[...Array(5)].map((_, index) => (
+                    <span
+                        key={index}
+                        className={`${styles.star} ${
+                            index < rating ? styles.filled : ""
+                        }`}
+                        onClick={() => handleRating(index)}
+                    >
+                        ★
+                    </span>
+                ))}
+            </div>
+            <textarea
+                value={newReview}
+                onChange={(e) => setNewReview(e.target.value)}
+                placeholder="Write your review here..."
+                className={styles.textarea}
+            />
+            <button onClick={handleAddReview} className={styles.submitButton}>
+                Submit Review
+            </button>
+        </div>
+    );
+};
+
+export default AddReview;

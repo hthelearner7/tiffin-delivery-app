@@ -1,6 +1,7 @@
 import axios from "axios";
 import { logoutUser, setUser } from "../features/user/userSlice";
 import store from "../store";
+import { toast } from "react-toastify";
 
 const API_URL = "http://localhost:4000/api/auth";
 const dispatch = store.dispatch;
@@ -12,11 +13,12 @@ export const signUp = async (userData) => {
             withCredentials: true,
         });
         dispatch(setUser(response.data.user)); // Store user info in Redux
+        if (response.status === 200) {
+            toast.success("Signed out successfully.");
+        }
         return response.data;
     } catch (error) {
-        throw (
-            error.response.data.message || "Something went wrong during signup"
-        );
+        toast.error("Something went wrong during signup");
     }
 };
 
@@ -28,11 +30,12 @@ export const signIn = async (userData) => {
         });
         // const dispatch = store.dispatch;
         dispatch(setUser(response.data.user)); // Store user info in Redux
+        if (response.status === 200) {
+            toast.success("Signed in successfully.");
+        }
         return response.data;
     } catch (error) {
-        throw (
-            error.response.data.message || "Something went wrong during signin"
-        );
+        toast.error("Something went wrong during signin");
     }
 };
 
@@ -43,12 +46,13 @@ export const signOut = async () => {
             withCredentials: true,
         });
 
+        if (response.status === 200) {
+            toast.success("Signed out successfully.");
+        }
         dispatch(logoutUser());
         return response.data;
     } catch (error) {
-        throw (
-            error.response.data.message || "Something went wrong during signout"
-        );
+        toast.error("Something went wrong during signin");
     }
 };
 

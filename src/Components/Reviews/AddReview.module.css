@@ -1,0 +1,67 @@
+.addReviewSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+    width: 100%;
+    max-width: 700px;
+    margin: 1.5rem auto;
+    margin-bottom: 2rem;
+}
+
+.heading {
+    font-size: 1.75rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #f97316;
+}
+
+.ratingContainer {
+    margin-bottom: 1rem;
+}
+
+.star {
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    color: #d1d5db;
+}
+
+.star:hover,
+.filled {
+    color: #f97316;
+}
+
+.textarea {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    outline: none;
+    resize: none;
+    transition: border-color 0.3s;
+}
+
+.textarea:focus {
+    border-color: #f97316;
+}
+
+.submitButton {
+    background-color: #f97316;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border: none;
+    border-radius: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submitButton:hover {
+    background-color: #ea580c;
+}

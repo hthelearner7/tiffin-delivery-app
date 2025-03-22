@@ -9,6 +9,7 @@ const initialState = {
     serviceProviders: [],
     serviceProvidersLoaded: false,
     error: null,
+    currentSubscriptions: [], //* this data is present only for the session. non-persistent data. not saved in the backend.
 };
 
 export const fetchProviders = createAsyncThunk(
@@ -51,6 +52,14 @@ const userSlice = createSlice({
             // console.log("action", action);
             state.isLoading = action.payload;
         },
+        subscribeToServiceProvider: (state, action) => {
+            const { providerId, months, startDate } = action.payload;
+            state.currentSubscriptions.push({
+                providerId,
+                months,
+                startDate,
+            });
+        },
     },
     extraReducers: (builder) => {
         builder
@@ -66,8 +75,10 @@ const userSlice = createSlice({
                 state.isLoading = true;
             })
             .addCase(fetchProviders.fulfilled, (state, action) => {
+                console.log(action.payload);
+
                 state.isLoading = false;
-                state.serviceProviders = action.payload;
+                state.serviceProviders = action.payload.providers;
                 state.serviceProvidersLoaded = true;
             })
             .addCase(fetchProviders.rejected, (state, action) => {
@@ -78,5 +89,11 @@ const userSlice = createSlice({
     },
 });
 
-export const { setUser, logoutUser, setLoading, setError } = userSlice.actions;
+export const {
+    setUser,
+    logoutUser,
+    setLoading,
+    setError,
+    subscribeToServiceProvider,
+} = userSlice.actions;
 export default userSlice.reducer;
