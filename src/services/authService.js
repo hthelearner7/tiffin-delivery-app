@@ -13,12 +13,10 @@ export const signUp = async (userData) => {
             withCredentials: true,
         });
         dispatch(setUser(response.data.user)); // Store user info in Redux
-        if (response.status === 200) {
-            toast.success("Signed out successfully.");
-        }
+
         return response.data;
     } catch (error) {
-        toast.error("Something went wrong during signup");
+        console.log(error);
     }
 };
 
@@ -52,7 +50,7 @@ export const signOut = async () => {
         dispatch(logoutUser());
         return response.data;
     } catch (error) {
-        toast.error("Something went wrong during signin");
+        toast.error("Something went wrong during signout");
     }
 };
 

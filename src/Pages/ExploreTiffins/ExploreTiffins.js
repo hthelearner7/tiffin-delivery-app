@@ -5,7 +5,6 @@ import {
     Card,
     Image,
     Button,
-    Icon,
     Header,
     Rating,
 } from "semantic-ui-react";
@@ -14,30 +13,15 @@ import styles from "./ExploreTiffins.module.css";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProviders } from "../../features/user/userSlice";
+import FilterSection from "../../Components/Filter/FilterSection";
 
 function ExploreTiffins() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const { serviceProviders, serviceProvidersLoaded, isLoading, error } =
         useSelector((state) => state.user);
-    const [filterStatus, setFilterStatus] = useState(false);
     const [filteredProviders, setFilteredProviders] =
         useState(serviceProviders);
-
-    const handleFilter = () => {
-        setFilterStatus(true);
-        // Example filter: Only show providers with a rating >= 4.5
-        const filtered = serviceProviders.filter(
-            (provider) => provider.avgRating >= 4.5
-        );
-        setFilteredProviders(filtered);
-        // console.log("filteredProviders: ", filteredProviders);
-    };
-
-    const handleRemoveFilter = () => {
-        setFilterStatus(false);
-        setFilteredProviders(serviceProviders);
-    };
 
     useEffect(() => {
         if (!serviceProvidersLoaded) {
@@ -64,73 +48,96 @@ function ExploreTiffins() {
                 </div>
             ) : (
                 <>
-                    <Button
-                        color={!filterStatus ? "blue" : "red"}
-                        onClick={
-                            !filterStatus ? handleFilter : handleRemoveFilter
-                        }
-                        style={{ margin: "2rem" }}
-                    >
-                        <Icon name="filter" />
-                        {!filterStatus ? "Rating Filter" : "Remove Filter"}
-                    </Button>
+                    {/* <FilterSection
+                        serviceProviders={serviceProviders}
+                        filteredProviders={filteredProviders}
+                        setFilteredProviders={setFilteredProviders}
+                    /> */}
+                    <FilterSection
+                        serviceProviders={serviceProviders}
+                        setFilteredProviders={setFilteredProviders}
+                    />
 
                     <Grid>
-                        {filteredProviders?.map((provider) => (
-                            <Grid.Row key={provider?._id}>
-                                <Grid.Column>
-                                    <Card fluid className={styles.providerCard}>
-                                        <Image
-                                            src={provider.restaurantCoverUrl}
-                                            alt={provider.name}
-                                            wrapped
-                                            ui={false}
-                                        />
-                                        <Card.Content>
-                                            <Card.Header>
-                                                {provider?.name}
-                                            </Card.Header>
-                                            <Card.Meta>
-                                                <span>
-                                                    Avg Price:{" "}
-                                                    {provider?.avgPrice}
-                                                </span>
-                                            </Card.Meta>
-                                            <Card.Description>
-                                                {provider.restaurantName ||
-                                                    "nullVal"}
-                                            </Card.Description>
-                                        </Card.Content>
-                                        <Card.Content extra>
-                                            <Rating
-                                                icon="star"
-                                                defaultRating={Math.round(
-                                                    provider.avgRating
-                                                )}
-                                                maxRating={5}
-                                                disabled
+                        {filteredProviders.length > 0 ? (
+                            filteredProviders?.map((provider) => (
+                                <Grid.Row key={provider?._id}>
+                                    <Grid.Column>
+                                        <Card
+                                            fluid
+                                            className={styles.providerCard}
+                                        >
+                                            <Image
+                                                src={
+                                                    provider.restaurantCoverUrl
+                                                }
+                                                alt={provider.name}
+                                                wrapped
+                                                ui={false}
                                             />
-                                            <span
-                                                style={{ marginLeft: "0.5em" }}
-                                            >
-                                                {provider?.avgRating.toFixed(1)}
-                                            </span>
-                                            <Button
-                                                color="orange"
-                                                floated="right"
-                                                onClick={() => {
-                                                    navigate(
-                                                        `/explore/menu/${provider._id}`
-                                                    );
-                                                }}
-                                            >
-                                                View Details
-                                            </Button>
-                                        </Card.Content>
-                                    </Card>
-                                </Grid.Column>
-                            </Grid.Row>
-                        ))}
+                                            <Card.Content>
+                                                <Card.Header>
+                                                    {provider?.name}
+                                                </Card.Header>
+                                                <Card.Meta>
+                                                    <span>
+                                                        Avg Price:{" "}
+                                                        {provider?.avgPrice}
+                                                    </span>
+                                                </Card.Meta>
+                                                <Card.Description>
+                                                    {provider.restaurantName ||
+                                                        "nullVal"}
+                                                </Card.Description>
+                                            </Card.Content>
+                                            <Card.Content extra>
+                                                <Rating
+                                                    icon="star"
+                                                    defaultRating={Math.round(
+                                                        provider.avgRating
+                                                    )}
+                                                    maxRating={5}
+                                                    disabled
+                                                />
+                                                <span
+                                                    style={{
+                                                        marginLeft: "0.5em",
+                                                    }}
+                                                >
+                                                    {provider?.avgRating.toFixed(
+                                                        1
+                                                    )}
+                                                </span>
+                                                <Button
+                                                    color="orange"
+                                                    floated="right"
+                                                    onClick={() => {
+                                                        navigate(
+                                                            `/explore/menu/${provider._id}`
+                                                        );
+                                                    }}
+                                                >
+                                                    View Details
+                                                </Button>
+                                            </Card.Content>
+                                        </Card>
+                                    </Grid.Column>
+                                </Grid.Row>
+                            ))
+                        ) : (
+                            <p
+                                style={{
+                                    textAlign: "center",
+                                    marginTop: "2rem",
+                                    fontSize: "4rem",
+                                    color: "black",
+                                    fontWeight: "bold",
+                                    width: "100%",
+                                }}
+                            >
+                                No Results
+                            </p>
+                        )}
                     </Grid>
                 </>
             )}

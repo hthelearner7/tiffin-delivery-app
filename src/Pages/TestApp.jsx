@@ -2,12 +2,15 @@
 import React, { useState } from "react";
 import { signUp, signIn, signOut, getUser } from "../services/authService";
 import { callRegisterServiceProviderApi } from "../services/serviceProviderService";
-import {
-    callGetAllReviewsOfAServiceProvider,
-    callGetAllServiceProviderApi,
-} from "../services/customerService";
+import { callGetAllServiceProviderApi } from "../services/customerService";
+import FilterComponent from "../Components/Filter/FilterSection";
+import { useSelector } from "react-redux";
 
 const TestApi = () => {
+    const { serviceProviders } = useSelector((state) => state.user);
+    const [filteredProviders, setFilteredProviders] =
+        useState(serviceProviders);
+
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [message, setMessage] = useState("");
@@ -185,6 +188,10 @@ const TestApi = () => {
             <h2>Testing Create Service Api</h2>
 
             {message && <div>{message.message}</div>}
+            <FilterComponent
+                serviceProviders={serviceProviders}
+                setFilteredProviders={setFilteredProviders}
+            />
         </div>
     );
 };

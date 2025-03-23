@@ -18,9 +18,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchUser, setLoading } from "./features/user/userSlice";
 import { useEffect } from "react";
 import LoaderComponent from "./utils/Loader";
-import ProvidersList from "./Components/ServiceProvidersList/ServiceProvidersList";
 import ServiceProviderInfo from "./Components/ServiceProviderDetails/ServiceProviderInfo";
-import AddReview from "./Components/Reviews/AddReview";
 
 function App() {
     const { user } = useSelector((store) => {

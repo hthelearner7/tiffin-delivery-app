@@ -1,0 +1,8 @@
+.notificationIcon {
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.notificationIcon:hover {
+    color: orange;
+}

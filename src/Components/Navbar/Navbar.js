@@ -4,6 +4,7 @@ import logo from "../../assets/images/trophos logo.png";
 import styles from "./Navbar.module.css";
 import { useDispatch, useSelector } from "react-redux";
 import { signOut } from "../../services/authService";
+import NotificationIcon from "../Notification/NotificationIcon";
 
 function Navbar() {
     // const { user } = useUser();
@@ -31,14 +32,16 @@ function Navbar() {
                     >
                         <h4>Home</h4>
                     </NavLink>
-                    <NavLink
-                        className={({ isActive }) =>
-                            isActive ? `${styles.itemActive}` : ""
-                        }
-                        to="/explore"
-                    >
-                        <h4>Explore Tiffins</h4>
-                    </NavLink>
+                    {user && (
+                        <NavLink
+                            className={({ isActive }) =>
+                                isActive ? `${styles.itemActive}` : ""
+                            }
+                            to="/explore"
+                        >
+                            <h4>Explore Tiffins</h4>
+                        </NavLink>
+                    )}
                     <NavLink
                         className={({ isActive }) =>
                             isActive ? `${styles.itemActive}` : ""
@@ -47,14 +50,19 @@ function Navbar() {
                     >
                         <h4>About us</h4>
                     </NavLink>
-                    <NavLink
-                        className={({ isActive }) =>
-                            isActive ? `${styles.itemActive}` : ""
-                        }
-                        to="/account"
-                    >
-                        <h4>Account</h4>
-                    </NavLink>
+                    {user && (
+                        <NavLink
+                            className={({ isActive }) =>
+                                isActive ? `${styles.itemActive}` : ""
+                            }
+                            to="/account"
+                        >
+                            <h4>Account</h4>
+                        </NavLink>
+                    )}
+
+                    {user && <NotificationIcon />}
+
                     <NavLink to={user ? "/" : "/signin"}>
                         <Button
                             onClick={handleLogout}

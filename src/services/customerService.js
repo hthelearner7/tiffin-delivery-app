@@ -29,6 +29,19 @@ export const callGetAllReviewsOfAServiceProvider = async ({ providerId }) => {
         );
     }
 };
+export const callGetNotificationsApi = async () => {
+    try {
+        const response = await axios.get(`${API_URL}/notifications`, {
+            withCredentials: true,
+        });
+        return response.data;
+    } catch (error) {
+        console.log(
+            error.response.data.message ||
+                "Something went wrong during callGetNotificationsApi"
+        );
+    }
+};
 
 export const callSubscribeToProviderApi = async ({ providerId, months }) => {
     try {

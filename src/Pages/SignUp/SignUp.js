@@ -1,7 +1,4 @@
 import { useEffect, useState } from "react";
-// import { createUserWithEmailAndPassword } from "firebase/auth";
-// import { auth, db } from '../../Firebase/Firebaseinit';
-// import { doc, setDoc } from "firebase/firestore";
 import {
     Container,
     Form,
@@ -14,8 +11,8 @@ import styles from "./SignUp.module.css";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { signUp } from "../../services/authService";
-import LoaderComponent from "../../utils/Loader";
 import { setLoading } from "../../features/user/userSlice";
+import { toast } from "react-toastify";
 function SignUp() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -30,8 +27,8 @@ function SignUp() {
     const dispatch = useDispatch();
 
     const handleSubmit = async (e) => {
-        dispatch(setLoading(true));
         e.preventDefault();
+        dispatch(setLoading(true));
         if (password !== confirmPassword) {
             setError("Passwords do not match!");
             return;
@@ -51,12 +48,14 @@ function SignUp() {
             });
             if (response) {
                 dispatch(setLoading(false));
+                toast("Signed up successfully");
 
                 navigate("/");
             }
             console.log(response.message);
         } catch (error) {
             dispatch(setLoading(false));
+            toast("Sign up failed");
 
             console.error(error);
         }
