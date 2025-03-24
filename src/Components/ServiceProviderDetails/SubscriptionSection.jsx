@@ -1,18 +1,16 @@
 import styles from "./SubscriptionSection.module.css";
 import { useDispatch, useSelector } from "react-redux";
-import {
-    setLoading,
-    subscribeToServiceProvider,
-} from "../../features/user/userSlice";
-import { toast } from "react-toastify";
+import { subscribeToServiceProvider } from "../../features/user/userSlice";
 import { callSubscribeToProviderApi } from "../../services/customerService";
 import LoaderComponent from "../../utils/Loader";
+import { useState } from "react";
 
 const SubscriptionSection = ({ providerId, providerName, subscriptions }) => {
     const dispatch = useDispatch();
 
     const { currentSubscriptions } = useSelector((state) => state.user);
-    const { isLoading } = useSelector((state) => state.user);
+
+    const [loading, setLoading] = useState(false);
 
     // Check if the user has already subscribed to this provider
     const hasSubscribed = currentSubscriptions.some(
@@ -20,19 +18,21 @@ const SubscriptionSection = ({ providerId, providerName, subscriptions }) => {
     );
 
     const handleSubscribe = async (providerId, months) => {
-        dispatch(setLoading(true));
+        setLoading(true);
         const startDate = new Date().toISOString(); // Capture the current date and time
-
-        dispatch(subscribeToServiceProvider({ providerId, months, startDate }));
-        await callSubscribeToProviderApi({ providerId, months });
-        // console.log("res => ", res?.message);
-
-        dispatch(setLoading(false));
+        try {
+            dispatch(
+                subscribeToServiceProvider({ providerId, months, startDate })
+            );
+            await callSubscribeToProviderApi({ providerId, months });
+        } catch (error) {
+            console.log(error);
+        } finally {
+            setLoading(false);
+        }
     };
 
-    if (isLoading) {
-        console.log("loading::app:true");
-
+    if (loading) {
         return <LoaderComponent />;
     }
 

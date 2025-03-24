@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Button, Icon } from "semantic-ui-react";
 
@@ -12,6 +12,7 @@ import {
     togglePlanTypeOptions,
     clearAllFilters,
 } from "../../features/filters/filterSlice";
+import LoaderComponent from "../../utils/Loader";
 
 const FilterSection = ({ serviceProviders, setFilteredProviders }) => {
     const dispatch = useDispatch();
@@ -24,7 +25,10 @@ const FilterSection = ({ serviceProviders, setFilteredProviders }) => {
         showPlanTypeOptions,
     } = useSelector((state) => state.filter);
 
+    const [isLoading, setIsLoading] = useState(false);
+
     const handleFilter = () => {
+        setIsLoading(true);
         let updatedProviders = serviceProviders;
 
         if (ratingFilter) {
@@ -50,11 +54,16 @@ const FilterSection = ({ serviceProviders, setFilteredProviders }) => {
         }
 
         setFilteredProviders(updatedProviders);
+        setIsLoading(false);
     };
 
     useEffect(() => {
         handleFilter();
     }, [ratingFilter, priceFilter, planTypeFilter]);
+
+    if (isLoading) {
+        return <LoaderComponent />;
+    }
 
     return (
         <div className={styles.filterSection}>

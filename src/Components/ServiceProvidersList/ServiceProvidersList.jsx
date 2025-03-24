@@ -1,17 +1,25 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProviders } from "../../features/user/userSlice";
+import LoaderComponent from "../../utils/Loader";
 
 const ProvidersList = () => {
     const dispatch = useDispatch();
-    const { providers, isLoading, error } = useSelector((state) => state.user);
+    const { providers } = useSelector((state) => state.user);
+    const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        dispatch(fetchProviders());
+        setLoading(true);
+        try {
+            dispatch(fetchProviders());
+        } catch (error) {
+            console.log(error);
+        } finally {
+            setLoading(false);
+        }
     }, [dispatch]);
 
-    if (isLoading) return <div>Loading...</div>;
-    if (error) return <div>Error: {error}</div>;
+    if (loading) return <LoaderComponent />;
 
     return (
         <div>

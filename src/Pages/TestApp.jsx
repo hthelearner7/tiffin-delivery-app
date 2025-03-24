@@ -65,7 +65,7 @@ const TestApi = () => {
     const handleSignIn = async () => {
         try {
             const response = await signIn({ email, password });
-            console.log(response);
+            // console.log(response);
             alert("success::signin");
 
             setMessage("SignIn Successful: " + JSON.stringify(response));

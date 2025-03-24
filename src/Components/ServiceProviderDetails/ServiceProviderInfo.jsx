@@ -5,9 +5,11 @@ import { useParams } from "react-router-dom";
 import ReviewSection from "../Reviews/Reviews";
 import SubscriptionSection from "./SubscriptionSection";
 import { callGetAllReviewsOfAServiceProvider } from "../../services/customerService";
+import LoaderComponent from "../../utils/Loader";
 const ServiceProviderInfo = () => {
     const serviceProviderId = useParams().providerId;
     // console.log(useParams());
+    const [loading, setLoading] = useState(false);
 
     const serviceProviders = useSelector(
         (state) => state.user.serviceProviders
@@ -16,52 +18,21 @@ const ServiceProviderInfo = () => {
         (sp) => sp._id === serviceProviderId
     );
 
-    //* will be dynamic in future
-    // const reviews = [
-    //     {
-    //         rating: 5,
-    //         reviewText:
-    //             "Amazing food! The packaging was neat and the taste was perfect. Highly recommended!",
-    //         date: "2025-03-20",
-    //     },
-    //     {
-    //         rating: 4,
-    //         reviewText:
-    //             "Good food, but delivery was slightly delayed. Otherwise, great service!",
-    //         date: "2025-03-18",
-    //     },
-    //     {
-    //         rating: 5,
-    //         reviewText:
-    //             "Delicious meals with perfect spice levels. Affordable and healthy. Will order again!",
-    //         date: "2025-03-17",
-    //     },
-    //     {
-    //         rating: 3,
-    //         reviewText:
-    //             "Food was decent, but the portion size could be better. Overall, an okay experience.",
-    //         date: "2025-03-16",
-    //     },
-    //     {
-    //         rating: 4,
-    //         reviewText:
-    //             "Tasty food and hygienic packaging. Good value for money!",
-    //         date: "2025-03-15",
-    //     },
-    // ];
-
     const [reviews, setReviews] = useState([]);
 
     useEffect(() => {
         const fetchReviews = async () => {
+            setLoading(true);
             try {
                 const res = await callGetAllReviewsOfAServiceProvider({
                     providerId: serviceProviderId,
                 });
-                console.log("all reviews => ", res.reviews);
+                // console.log("all reviews => ", res.reviews);
                 setReviews(res.reviews); // Store the reviews in the state
             } catch (error) {
                 console.error("Failed to fetch reviews:", error);
+            } finally {
+                setLoading(false);
             }
         };
 
@@ -92,8 +63,12 @@ const ServiceProviderInfo = () => {
         },
     ];
 
-    console.log(subscriptions);
-    console.log(provider);
+    // console.log(subscriptions);
+    // console.log(provider);
+
+    if (loading) {
+        return <LoaderComponent />;
+    }
 
     return (
         <div style={{ backgroundColor: " #f8f9fa" }}>

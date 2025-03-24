@@ -9,10 +9,10 @@ import {
 } from "semantic-ui-react";
 import styles from "./SignUp.module.css";
 import { Link, useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { signUp } from "../../services/authService";
-import { setLoading } from "../../features/user/userSlice";
 import { toast } from "react-toastify";
+import LoaderComponent from "../../utils/Loader";
 function SignUp() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -24,11 +24,11 @@ function SignUp() {
     const [error, setError] = useState("");
     const navigate = useNavigate();
     const { user } = useSelector((state) => state.user);
-    const dispatch = useDispatch();
+    const [loading, setLoading] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        dispatch(setLoading(true));
+        setLoading(true);
         if (password !== confirmPassword) {
             setError("Passwords do not match!");
             return;
@@ -47,23 +47,23 @@ function SignUp() {
                 address,
             });
             if (response) {
-                dispatch(setLoading(false));
+                setLoading(false);
                 toast("Signed up successfully");
-
                 navigate("/");
             }
-            console.log(response.message);
         } catch (error) {
-            dispatch(setLoading(false));
+            setLoading(false);
             toast("Sign up failed");
-
-            console.error(error);
         }
     };
 
     useEffect(() => {
         if (user) navigate("/");
     }, [user, navigate]);
+
+    if (loading) {
+        return <LoaderComponent />;
+    }
 
     return (
         <Container style={{ maxWidth: "500px", marginTop: "5em" }}>

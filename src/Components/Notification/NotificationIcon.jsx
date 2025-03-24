@@ -3,9 +3,10 @@ import { Icon } from "semantic-ui-react";
 import NotificationPanel from "./NotificationPanel";
 import styles from "./NotificationIcon.module.css";
 import { callGetNotificationsApi } from "../../services/customerService";
-
+import LoaderComponent from "../../utils/Loader";
 const NotificationIcon = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [loading, setLoading] = useState(false);
 
     // Dummy notifications
     const notifications = [
@@ -70,15 +71,22 @@ const NotificationIcon = () => {
 
     useEffect(() => {
         const fetchNotifications = async () => {
+            setLoading(true);
             try {
                 const res = await callGetNotificationsApi();
             } catch (error) {
                 console.error("Failed to fetch notifications:", error);
+            } finally {
+                setLoading(false);
             }
         };
 
         fetchNotifications();
     }, []);
+
+    if (loading) {
+        return <LoaderComponent />;
+    }
 
     return (
         <>

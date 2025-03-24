@@ -12,17 +12,18 @@ import {
 
 import { signIn } from "../../services/authService";
 import { useDispatch, useSelector } from "react-redux";
-import { setLoading } from "../../features/user/userSlice";
+import LoaderComponent from "../../utils/Loader";
 function SignIn() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const navigate = useNavigate();
     const { user } = useSelector((store) => store.user);
+    const [loading, setLoading] = useState(false);
 
     const dispatch = useDispatch();
 
     const handleSignin = async (e) => {
-        dispatch(setLoading(true));
+        setLoading(true);
         e.preventDefault();
         // console.log("Sign In:", { email, password });
 
@@ -30,20 +31,28 @@ function SignIn() {
             const response = await signIn({ email, password });
             if (response) {
                 navigate("/");
-                dispatch(setLoading(false));
+                setLoading(false);
             }
             // console.log("signin res", response);
         } catch (error) {
-            console.error(error);
-            dispatch(setLoading(false));
+            setLoading(false);
         } finally {
-            dispatch(setLoading(false));
+            setLoading(false);
         }
     };
 
     useEffect(() => {
         if (user) navigate("/");
     }, [user, navigate]);
+
+    if (loading) {
+        return (
+            <>
+                hi
+                <LoaderComponent />;
+            </>
+        );
+    }
 
     return (
         <Container style={{ maxWidth: "500px", marginTop: "5em" }}>

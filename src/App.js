@@ -15,29 +15,24 @@ import SignUp from "./Pages/SignUp/SignUp";
 import AboutUs from "./Pages/AboutUs/AboutUs";
 import TestApi from "./Pages/TestApp";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchUser, setLoading } from "./features/user/userSlice";
-import { useEffect } from "react";
+import { fetchUser } from "./features/user/userSlice";
+import { useEffect, useState } from "react";
 import LoaderComponent from "./utils/Loader";
 import ServiceProviderInfo from "./Components/ServiceProviderDetails/ServiceProviderInfo";
 
 function App() {
-    const { user } = useSelector((store) => {
-        // console.log("state => ", store.user);
-
+    const { user, isLoading } = useSelector((store) => {
         return store.user;
     });
-    console.log("user => ", user);
+
+    const [loading, setLoading] = useState(false);
 
     const dispatch = useDispatch();
-
-    const { isLoading } = useSelector((store) => store.user);
 
     const ProtectedRoute = () => {
         if (!user) {
             return <Navigate to="/signin" replace />;
         }
-        // console.log("user exists", user);
-
         return <Outlet />;
     };
 
@@ -66,14 +61,17 @@ function App() {
     ]);
 
     useEffect(() => {
-        dispatch(setLoading(true));
-        dispatch(fetchUser()); //* if user is already present
-        dispatch(setLoading(false));
+        setLoading(true);
+        try {
+            dispatch(fetchUser()); //* if user is already present then call this api
+        } catch (error) {
+            console.log(error);
+        } finally {
+            setLoading(false);
+        }
     }, []);
 
-    if (isLoading) {
-        // console.log("loading::app:true");
-
+    if (loading || isLoading) {
         return <LoaderComponent />;
     }
 

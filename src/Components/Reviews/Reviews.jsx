@@ -3,7 +3,7 @@ import styles from "./Reviews.module.css";
 import AddReview from "./AddReview";
 
 const ReviewSection = ({ reviews, providerId }) => {
-    console.log(reviews);
+    // console.log(reviews);
 
     return (
         <>

@@ -8,31 +8,33 @@ import {
     Header,
     Rating,
 } from "semantic-ui-react";
-// import { serviceProviders } from "../../assets/data/componentData";
 import styles from "./ExploreTiffins.module.css";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProviders } from "../../features/user/userSlice";
 import FilterSection from "../../Components/Filter/FilterSection";
+import LoaderComponent from "../../utils/Loader";
 
 function ExploreTiffins() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const { serviceProviders, serviceProvidersLoaded, isLoading, error } =
-        useSelector((state) => state.user);
+    const { serviceProviders, serviceProvidersLoaded, error } = useSelector(
+        (state) => state.user
+    );
     const [filteredProviders, setFilteredProviders] =
         useState(serviceProviders);
 
+    const [isLoading, setIsLoading] = useState(false);
+
     useEffect(() => {
         if (!serviceProvidersLoaded) {
+            setIsLoading(true);
             dispatch(fetchProviders());
+            setIsLoading(false);
         }
     }, [dispatch, serviceProvidersLoaded]);
 
-    if (isLoading) return <div>Loading...</div>;
-    if (error) return <div>Error: {error}</div>;
-
-    // console.log("providers => ", serviceProviders);
+    if (isLoading) return <LoaderComponent />;
 
     return (
         <Container style={{ marginTop: "2em" }}>
@@ -48,11 +50,6 @@ function ExploreTiffins() {
                 </div>
             ) : (
                 <>
-                    {/* <FilterSection
-                        serviceProviders={serviceProviders}
-                        filteredProviders={filteredProviders}
-                        setFilteredProviders={setFilteredProviders}
-                    /> */}
                     <FilterSection
                         serviceProviders={serviceProviders}
                         setFilteredProviders={setFilteredProviders}

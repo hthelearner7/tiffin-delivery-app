@@ -2,14 +2,12 @@ import { NavLink, Outlet } from "react-router-dom";
 import { Button } from "semantic-ui-react";
 import logo from "../../assets/images/trophos logo.png";
 import styles from "./Navbar.module.css";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { signOut } from "../../services/authService";
 import NotificationIcon from "../Notification/NotificationIcon";
 
 function Navbar() {
-    // const { user } = useUser();
     const { user } = useSelector((store) => store.user);
-    // const dispatch = useDispatch();
 
     const handleLogout = () => {
         if (user) {

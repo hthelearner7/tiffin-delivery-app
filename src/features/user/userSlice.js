@@ -21,8 +21,6 @@ export const fetchProviders = createAsyncThunk(
 
 export const fetchUser = createAsyncThunk("user/fetchUser", async () => {
     const response = await getUser();
-    // console.log("user=> ", response?.user);
-
     return response.user;
 });
 
@@ -72,17 +70,12 @@ const userSlice = createSlice({
             })
             .addCase(fetchProviders.pending, (state) => {
                 state.serviceProvidersLoaded = false;
-                state.isLoading = true;
             })
             .addCase(fetchProviders.fulfilled, (state, action) => {
-                console.log(action.payload);
-
-                state.isLoading = false;
                 state.serviceProviders = action.payload.providers;
                 state.serviceProvidersLoaded = true;
             })
             .addCase(fetchProviders.rejected, (state, action) => {
-                state.isLoading = false;
                 state.serviceProvidersLoaded = true;
                 state.error = action.error.message;
             });

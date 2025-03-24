@@ -61,7 +61,7 @@ export const callSubscribeToProviderApi = async ({ providerId, months }) => {
 
         return response.data;
     } catch (error) {
-        console.log(error.message);
+        // console.log(error.message);
         toast.error("Not able to subscribe");
     }
 };
@@ -77,7 +77,7 @@ export const callAddReview = async ({ providerId, rating, reviewText }) => {
         );
 
         if (response?.status === 200) {
-            console.log("success");
+            // console.log("success");
 
             toast.success("Review submitted successfully");
         }
