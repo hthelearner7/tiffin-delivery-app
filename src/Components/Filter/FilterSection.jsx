@@ -13,8 +13,13 @@ import {
     clearAllFilters,
 } from "../../features/filters/filterSlice";
 import LoaderComponent from "../../utils/Loader";
+import SearchAutoComplete from "../Search/SearchAutoComplete";
 
-const FilterSection = ({ serviceProviders, setFilteredProviders }) => {
+const FilterSection = ({
+    serviceProviders,
+    filteredProviders,
+    setFilteredProviders,
+}) => {
     const dispatch = useDispatch();
     const {
         ratingFilter,
@@ -66,105 +71,114 @@ const FilterSection = ({ serviceProviders, setFilteredProviders }) => {
     }
 
     return (
-        <div className={styles.filterSection}>
-            <p
-                style={{
-                    fontSize: "1.5rem",
-                    fontWeight: "bolder",
-                    textAlign: "center",
-                    marginTop: "16px",
-                }}
-            >
-                <Icon name="filter" /> Filters:{" "}
-            </p>
-            <div style={{ position: "relative" }}>
-                <Button
-                    color={ratingFilter ? "red" : "blue"}
-                    onClick={() => dispatch(toggleRatingOptions())}
+        <>
+            <SearchAutoComplete
+                serviceProviders={serviceProviders}
+                setFilteredProviders={setFilteredProviders}
+                filteredProviders={filteredProviders}
+                handleFilter={handleFilter}
+            />
+
+            <div className={styles.filterSection}>
+                <p
+                    style={{
+                        fontSize: "1.5rem",
+                        fontWeight: "bolder",
+                        textAlign: "center",
+                        marginTop: "16px",
+                    }}
                 >
-                    <Icon className="star" />
-                    Rating Filter {ratingFilter ? ` >=${ratingFilter}` : ""}
-                </Button>
-                {showRatingOptions && (
-                    <div className={styles.dropdown}>
-                        {[1, 2, 2.5, 3, 3.5, 4, 4.5, 5].map((rating) => (
+                    <Icon name="filter" /> Filters:{" "}
+                </p>
+                <div style={{ position: "relative" }}>
+                    <Button
+                        color={ratingFilter ? "red" : "blue"}
+                        onClick={() => dispatch(toggleRatingOptions())}
+                    >
+                        <Icon className="star" />
+                        Rating Filter {ratingFilter ? ` >=${ratingFilter}` : ""}
+                    </Button>
+                    {showRatingOptions && (
+                        <div className={styles.dropdown}>
+                            {[1, 2, 2.5, 3, 3.5, 4, 4.5, 5].map((rating) => (
+                                <div
+                                    key={rating}
+                                    onClick={() => {
+                                        dispatch(setRatingFilter(rating));
+                                        dispatch(toggleRatingOptions());
+                                        handleFilter();
+                                    }}
+                                >
+                                    {`>= ${rating}`}
+                                </div>
+                            ))}
                             <div
-                                key={rating}
                                 onClick={() => {
-                                    dispatch(setRatingFilter(rating));
+                                    dispatch(setRatingFilter(null));
                                     dispatch(toggleRatingOptions());
+
                                     handleFilter();
                                 }}
                             >
-                                {`>= ${rating}`}
+                                Remove Filter
                             </div>
-                        ))}
-                        <div
-                            onClick={() => {
-                                dispatch(setRatingFilter(null));
-                                dispatch(toggleRatingOptions());
-
-                                handleFilter();
-                            }}
-                        >
-                            Remove Filter
                         </div>
-                    </div>
-                )}
-            </div>
+                    )}
+                </div>
 
-            <div style={{ position: "relative" }}>
-                <Button
-                    color={planTypeFilter !== null ? "red" : "blue"}
-                    onClick={() => dispatch(togglePlanTypeOptions())}
-                >
-                    Plan Type Filter{" "}
-                    {planTypeFilter !== null
-                        ? `(Plan ${planTypeFilter + 1})`
-                        : ""}
-                </Button>
-                {showPlanTypeOptions && (
-                    <div className={styles.dropdown}>
-                        {[0, 1, 2].map((idx) => (
+                <div style={{ position: "relative" }}>
+                    <Button
+                        color={planTypeFilter !== null ? "red" : "blue"}
+                        onClick={() => dispatch(togglePlanTypeOptions())}
+                    >
+                        Plan Type Filter{" "}
+                        {planTypeFilter !== null
+                            ? `(Plan ${planTypeFilter + 1})`
+                            : ""}
+                    </Button>
+                    {showPlanTypeOptions && (
+                        <div className={styles.dropdown}>
+                            {[0, 1, 2].map((idx) => (
+                                <div
+                                    key={idx}
+                                    onClick={() => {
+                                        dispatch(setPlanTypeFilter(idx));
+                                        dispatch(togglePlanTypeOptions());
+                                        handleFilter();
+                                    }}
+                                >
+                                    {idx === 0
+                                        ? "1 month"
+                                        : idx === 1
+                                        ? "3 months"
+                                        : "6 months"}
+                                </div>
+                            ))}
                             <div
-                                key={idx}
                                 onClick={() => {
-                                    dispatch(setPlanTypeFilter(idx));
-                                    dispatch(togglePlanTypeOptions());
+                                    dispatch(setPlanTypeFilter(null));
                                     handleFilter();
+                                    dispatch(togglePlanTypeOptions());
                                 }}
                             >
-                                {idx === 0
-                                    ? "1 month"
-                                    : idx === 1
-                                    ? "3 months"
-                                    : "6 months"}
+                                Remove Filter
                             </div>
-                        ))}
-                        <div
-                            onClick={() => {
-                                dispatch(setPlanTypeFilter(null));
-                                handleFilter();
-                                dispatch(togglePlanTypeOptions());
-                            }}
-                        >
-                            Remove Filter
                         </div>
-                    </div>
-                )}
-            </div>
+                    )}
+                </div>
 
-            <div style={{ position: "relative" }}>
-                <Button
-                    color={priceFilter ? "red" : "blue"}
-                    onClick={() => dispatch(togglePriceOptions())}
-                >
-                    Price Filter {priceFilter ? `(<= ${priceFilter})` : ""}
-                </Button>
-                {showPriceOptions && (
-                    <div className={styles.dropdown}>
-                        {[500, 1000, 1500, 2000, 2500, 5000, 7500, 10000].map(
-                            (price) => (
+                <div style={{ position: "relative" }}>
+                    <Button
+                        color={priceFilter ? "red" : "blue"}
+                        onClick={() => dispatch(togglePriceOptions())}
+                    >
+                        Price Filter {priceFilter ? `(<= ${priceFilter})` : ""}
+                    </Button>
+                    {showPriceOptions && (
+                        <div className={styles.dropdown}>
+                            {[
+                                500, 1000, 1500, 2000, 2500, 5000, 7500, 10000,
+                            ].map((price) => (
                                 <div
                                     key={price}
                                     onClick={() => {
@@ -175,31 +189,31 @@ const FilterSection = ({ serviceProviders, setFilteredProviders }) => {
                                 >
                                     {`<= ₹ ${price}`}
                                 </div>
-                            )
-                        )}
-                        <div
-                            onClick={() => {
-                                dispatch(setPriceFilter(null));
-                                dispatch(togglePriceOptions());
-                                handleFilter();
-                            }}
-                        >
-                            Remove Filter
+                            ))}
+                            <div
+                                onClick={() => {
+                                    dispatch(setPriceFilter(null));
+                                    dispatch(togglePriceOptions());
+                                    handleFilter();
+                                }}
+                            >
+                                Remove Filter
+                            </div>
                         </div>
-                    </div>
-                )}
-            </div>
+                    )}
+                </div>
 
-            <Button
-                color="grey"
-                onClick={() => {
-                    dispatch(clearAllFilters());
-                    handleFilter();
-                }}
-            >
-                Clear All Filters
-            </Button>
-        </div>
+                <Button
+                    color="grey"
+                    onClick={() => {
+                        dispatch(clearAllFilters());
+                        handleFilter();
+                    }}
+                >
+                    Clear All Filters
+                </Button>
+            </div>
+        </>
     );
 };
 

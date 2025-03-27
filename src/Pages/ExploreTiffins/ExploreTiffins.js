@@ -53,6 +53,7 @@ function ExploreTiffins() {
                     <FilterSection
                         serviceProviders={serviceProviders}
                         setFilteredProviders={setFilteredProviders}
+                        filteredProviders={filteredProviders}
                     />
 
                     <Grid>
