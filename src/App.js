@@ -49,7 +49,6 @@ function App() {
                 { path: "signin", element: <SignIn signIn={signIn} /> },
                 {
                     path: "service-provider",
-                    element: <HomeServiceProvider />,
                     children: [
                         {
                             path: "signin",

@@ -13,12 +13,10 @@ const RootLayout = () => {
     const location = useLocation();
     const dispatch = useDispatch();
 
-    console.log("locarion", location);
+    console.log("location", location);
 
     useEffect(() => {
         if (location.pathname.startsWith("/service-provider")) {
-            console.log("sp req");
-            alert("sp req");
             dispatch(fetchServiceProviderUser());
         } else {
             dispatch(fetchUser());
