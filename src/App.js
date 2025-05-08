@@ -41,6 +41,12 @@ function App() {
         }
         return <Outlet />;
     };
+    const ProtectedRouteSp = () => {
+        if (!user) {
+            return <Navigate to="/service-provider/signin" replace />;
+        }
+        return <Outlet />;
+    };
 
     const router = createBrowserRouter([
         {
