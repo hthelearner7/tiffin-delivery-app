@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 
 const PageOne = () => {
     const { user } = useSelector((store) => store.user);
@@ -13,7 +13,12 @@ const PageOne = () => {
         }
     }, []);
 
-    return <div>PageOne</div>;
+    return (
+        <div>
+            PageOne
+            <Outlet />
+        </div>
+    );
 };
 
 export default PageOne;
