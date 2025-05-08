@@ -80,9 +80,11 @@ function SignUp() {
                 dispatch
             );
             if (response) {
+                console.log(response);
+
                 setLoading(false);
                 toast("Signed up successfully");
-                navigate("/");
+                navigate("/service-provider");
             }
         } catch (error) {
             setLoading(false);
@@ -91,7 +93,7 @@ function SignUp() {
     };
 
     useEffect(() => {
-        if (user) navigate("/");
+        if (user) navigate("/service-provider");
     }, [user, navigate]);
 
     if (loading) {
