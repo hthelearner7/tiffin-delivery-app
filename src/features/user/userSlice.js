@@ -29,6 +29,7 @@ const userSlice = createSlice({
     reducers: {
         setUser: (state, action) => {
             // console.log("state.isAuth => ", state.isAuthenticated);
+            console.log("setuser", action.payload);
 
             state.isLoading = true;
             state.user = action.payload;

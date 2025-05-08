@@ -20,7 +20,7 @@ export const callRegisterServiceProviderApi = async (
                 withCredentials: true,
             }
         );
-        dispatch(setUser(response.data.user)); // Store user info in Redux
+        dispatch(setUser(response.data.serviceProvider)); // Store user info in Redux
 
         return response.data;
     } catch (error) {
@@ -46,7 +46,9 @@ export const callLogInServiceProviderApi = async (
                 withCredentials: true,
             }
         );
-        dispatch(setUser(response.data.user)); // Store user info in Redux
+        console.log("res", response.data.serviceProvider);
+
+        dispatch(setUser(response.data.serviceProvider));
 
         if (response.status === 200) {
             toast.success("Signed in successfully.");
