@@ -17,7 +17,7 @@ const RootLayout = () => {
 
     useEffect(() => {
         if (location.pathname.startsWith("/service-provider")) {
-            dispatch(fetchServiceProviderUser());
+            // dispatch(fetchServiceProviderUser());
         } else {
             dispatch(fetchUser());
         }

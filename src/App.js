@@ -28,6 +28,7 @@ import SignUpServiceProvider from "./Pages/SignUp/SignUpServiceProvider";
 import TestApi from "./Pages/TestApp";
 import LoaderComponent from "./utils/Loader";
 import HomeServiceProvider from "./Pages/Home/HomeServiceProvider";
+import PageOne from "./Pages/ServiceProvider/PageOne";
 
 function App() {
     const { user, isLoading } = useSelector((store) => store.user);
@@ -49,9 +50,11 @@ function App() {
                 { path: "signin", element: <SignIn signIn={signIn} /> },
                 {
                     path: "service-provider",
+                    element: <PageOne />,
                     children: [
                         {
                             path: "signin",
+
                             element: (
                                 <SignIn
                                     role="Service Provider"
