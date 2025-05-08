@@ -28,7 +28,11 @@ function SignIn({ role = "User", signUpLink = "/signup", signIn }) {
         try {
             const response = await signIn({ email, password }, dispatch);
             if (response) {
-                navigate("/");
+                if (role === "User") {
+                    navigate("/");
+                } else {
+                    navigate("/service-provider");
+                }
                 setLoading(false);
             }
             // console.log("signin res", response);
@@ -40,7 +44,16 @@ function SignIn({ role = "User", signUpLink = "/signup", signIn }) {
     };
 
     useEffect(() => {
-        if (user) navigate("/");
+        if (user) {
+            if (role === "User") {
+                alert("hello");
+
+                navigate("/");
+            } else {
+                navigate("/service-provider");
+            }
+            setLoading(false);
+        }
     }, [user, navigate]);
 
     if (loading) {
