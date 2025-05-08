@@ -62,12 +62,23 @@ function Navbar() {
                     {user && <NotificationIcon />}
 
                     <NavLink to={user ? "/" : "/signin"}>
-                        <Button
-                            onClick={handleLogout}
-                            color={user ? "orange" : "green"}
+                        <div
+                            style={{
+                                display: "flex",
+                                flexDirection: "column",
+                                justifyContent: "space-between",
+                            }}
                         >
-                            {user ? "Logout" : "Sign In"}
-                        </Button>
+                            <Button
+                                onClick={handleLogout}
+                                color={user ? "orange" : "green"}
+                            >
+                                {user ? "Logout" : "Sign In"}
+                            </Button>
+                            <NavLink to={!user && "/service-provider/signin"}>
+                                Sign in as Service Provider?
+                            </NavLink>
+                        </div>
                     </NavLink>
                 </div>
             </nav>

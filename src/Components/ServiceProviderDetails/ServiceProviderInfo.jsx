@@ -8,11 +8,11 @@ import { callGetAllReviewsOfAServiceProvider } from "../../services/customerServ
 import LoaderComponent from "../../utils/Loader";
 const ServiceProviderInfo = () => {
     const serviceProviderId = useParams().providerId;
-    // console.log(useParams());
+    // console.log("useparams", useParams());
     const [loading, setLoading] = useState(false);
 
     const serviceProviders = useSelector(
-        (state) => state.user.serviceProviders
+        (state) => state.serviceProvider.serviceProviders
     );
     const provider = serviceProviders.find(
         (sp) => sp._id === serviceProviderId

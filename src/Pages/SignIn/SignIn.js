@@ -10,16 +10,14 @@ import {
     Segment,
 } from "semantic-ui-react";
 
-import { signIn } from "../../services/authService";
 import { useDispatch, useSelector } from "react-redux";
 import LoaderComponent from "../../utils/Loader";
-function SignIn() {
+function SignIn({ role = "User", signUpLink = "/signup", signIn }) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const navigate = useNavigate();
     const { user } = useSelector((store) => store.user);
     const [loading, setLoading] = useState(false);
-
     const dispatch = useDispatch();
 
     const handleSignin = async (e) => {
@@ -28,7 +26,7 @@ function SignIn() {
         // console.log("Sign In:", { email, password });
 
         try {
-            const response = await signIn({ email, password });
+            const response = await signIn({ email, password }, dispatch);
             if (response) {
                 navigate("/");
                 setLoading(false);
@@ -46,19 +44,14 @@ function SignIn() {
     }, [user, navigate]);
 
     if (loading) {
-        return (
-            <>
-                hi
-                <LoaderComponent />;
-            </>
-        );
+        return <LoaderComponent />;
     }
 
     return (
         <Container style={{ maxWidth: "500px", marginTop: "5em" }}>
             <Segment raised style={{ padding: "5rem" }}>
                 <Header as="h2" textAlign="center" color="blue">
-                    Sign In to Trophos
+                    Sign In to Trophos as {role}
                 </Header>
                 <Form onSubmit={handleSignin}>
                     <Form.Input
@@ -94,7 +87,7 @@ function SignIn() {
                 <Grid centered style={{ marginTop: "1em" }}>
                     <Grid.Row style={{ alignItems: "center" }}>
                         <p style={{ margin: "0" }}>Don't have an account?</p>
-                        <Link to="/signup">
+                        <Link to={signUpLink}>
                             <Button
                                 color="blue"
                                 basic

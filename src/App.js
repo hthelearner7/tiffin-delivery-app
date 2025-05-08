@@ -1,34 +1,39 @@
-import {
-    createBrowserRouter,
-    Outlet,
-    RouterProvider,
-    Navigate,
-} from "react-router-dom";
 import "./App.css";
 import "semantic-ui-css/semantic.min.css";
-import Navbar from "./Components/Navbar/Navbar";
+
+// new code
+import { useState } from "react";
+import { useSelector } from "react-redux";
+import {
+    createBrowserRouter,
+    RouterProvider,
+    Navigate,
+    Outlet,
+} from "react-router-dom";
+
 import Home from "./Pages/Home/Home";
-import Account from "./Pages/Account/Account";
-import ExploreTiffins from "./Pages/ExploreTiffins/ExploreTiffins";
+
 import SignIn from "./Pages/SignIn/SignIn";
 import SignUp from "./Pages/SignUp/SignUp";
 import AboutUs from "./Pages/AboutUs/AboutUs";
-import TestApi from "./Pages/TestApp";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchUser } from "./features/user/userSlice";
-import { useEffect, useState } from "react";
-import LoaderComponent from "./utils/Loader";
+import Account from "./Pages/Account/Account";
+import ExploreTiffins from "./Pages/ExploreTiffins/ExploreTiffins";
+
+import { signIn } from "./services/authService";
+import { callLogInServiceProviderApi } from "./services/serviceProviderService";
+import RootLayout from "./Components/RootLayout/RootLayout";
 import ServiceProviderInfo from "./Components/ServiceProviderDetails/ServiceProviderInfo";
+import SignUpServiceProvider from "./Pages/SignUp/SignUpServiceProvider";
+
+import TestApi from "./Pages/TestApp";
+import LoaderComponent from "./utils/Loader";
+import HomeServiceProvider from "./Pages/Home/HomeServiceProvider";
 
 function App() {
-    const { user, isLoading } = useSelector((store) => {
-        return store.user;
-    });
-
+    const { user, isLoading } = useSelector((store) => store.user);
     const [loading, setLoading] = useState(false);
 
-    const dispatch = useDispatch();
-
+    // Guarded route to protect access for logged-in users
     const ProtectedRoute = () => {
         if (!user) {
             return <Navigate to="/signin" replace />;
@@ -38,13 +43,31 @@ function App() {
 
     const router = createBrowserRouter([
         {
-            element: <Navbar />,
+            element: <RootLayout />,
             children: [
                 { index: true, element: <Home /> },
-                { path: "signin", element: <SignIn /> },
-                { path: "testApis", element: <TestApi /> },
+                { path: "signin", element: <SignIn signIn={signIn} /> },
+                {
+                    path: "service-provider",
+                    element: <HomeServiceProvider />,
+                    children: [
+                        {
+                            path: "signin",
+                            element: (
+                                <SignIn
+                                    role="Service Provider"
+                                    signUpLink="/service-provider/signUp"
+                                    signIn={callLogInServiceProviderApi}
+                                />
+                            ),
+                        },
+                        { path: "signUp", element: <SignUpServiceProvider /> },
+                    ],
+                },
+
                 { path: "signup", element: <SignUp /> },
                 { path: "about", element: <AboutUs /> },
+                { path: "testApis", element: <TestApi /> },
                 {
                     element: <ProtectedRoute />,
                     children: [
@@ -60,24 +83,13 @@ function App() {
         },
     ]);
 
-    useEffect(() => {
-        setLoading(true);
-        try {
-            dispatch(fetchUser()); //* if user is already present then call this api
-        } catch (error) {
-            console.log(error);
-        } finally {
-            setLoading(false);
-        }
-    }, []);
-
-    if (loading || isLoading) {
-        return <LoaderComponent />;
-    }
-
     return (
         <div className="App">
-            <RouterProvider router={router} />
+            {loading || isLoading ? (
+                <LoaderComponent />
+            ) : (
+                <RouterProvider router={router} />
+            )}
         </div>
     );
 }

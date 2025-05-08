@@ -11,15 +11,18 @@ import {
 import styles from "./ExploreTiffins.module.css";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProviders } from "../../features/user/userSlice";
+import { fetchProviders } from "../../features/service-providers/serviceProvidersSlice";
 import FilterSection from "../../Components/Filter/FilterSection";
 import LoaderComponent from "../../utils/Loader";
 
 function ExploreTiffins() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const { serviceProviders, serviceProvidersLoaded, error } = useSelector(
-        (state) => state.user
+    const { serviceProviders, serviceProvidersLoaded } = useSelector(
+        (state) => {
+            // console.log("state   ", state);
+            return state.serviceProvider;
+        }
     );
     const [filteredProviders, setFilteredProviders] =
         useState(serviceProviders);

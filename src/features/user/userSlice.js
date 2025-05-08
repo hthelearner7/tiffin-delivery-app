@@ -1,28 +1,27 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { getUser } from "../../services/authService";
-import { callGetAllServiceProviderApi } from "../../services/customerService";
+import { getServiceProviderUser } from "../../services/serviceProviderService";
 
 const initialState = {
-    user: null, // or {} if you want to use an object structure
+    user: null,
     isAuthenticated: false,
     isLoading: false,
-    serviceProviders: [],
-    serviceProvidersLoaded: false,
     error: null,
     currentSubscriptions: [], //* this data is present only for the session. non-persistent data. not saved in the backend.
 };
-
-export const fetchProviders = createAsyncThunk(
-    "providers/fetchProviders",
-    async () => {
-        return await callGetAllServiceProviderApi();
-    }
-);
 
 export const fetchUser = createAsyncThunk("user/fetchUser", async () => {
     const response = await getUser();
     return response.user;
 });
+
+export const fetchServiceProviderUser = createAsyncThunk(
+    "user/fetchServiceProviderUser",
+    async () => {
+        const response = await getServiceProviderUser();
+        return response.user;
+    }
+);
 
 const userSlice = createSlice({
     name: "user",
@@ -40,7 +39,6 @@ const userSlice = createSlice({
         logoutUser: (state) => {
             state.user = null;
             state.isAuthenticated = false;
-            state.serviceProviders = [];
         },
         setError: (state, action) => {
             state.isLoading = false;
@@ -61,22 +59,24 @@ const userSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
+
             .addCase(fetchUser.fulfilled, (state, action) => {
-                // console.log("action", action);
+                console.log("action", action);
                 state.user = action.payload;
             })
             .addCase(fetchUser.rejected, (state, action) => {
+                state.isAuthenticated = false;
                 state.error = action.error.message;
             })
-            .addCase(fetchProviders.pending, (state) => {
-                state.serviceProvidersLoaded = false;
+
+            .addCase(fetchServiceProviderUser.fulfilled, (state, action) => {
+                console.log("action", action);
+                state.user = action.payload;
+                state.isAuthenticated = true;
+                state.isLoading = false;
             })
-            .addCase(fetchProviders.fulfilled, (state, action) => {
-                state.serviceProviders = action.payload.providers;
-                state.serviceProvidersLoaded = true;
-            })
-            .addCase(fetchProviders.rejected, (state, action) => {
-                state.serviceProvidersLoaded = true;
+            .addCase(fetchServiceProviderUser.rejected, (state, action) => {
+                state.isAuthenticated = false;
                 state.error = action.error.message;
             });
     },

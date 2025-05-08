@@ -1,35 +1,35 @@
-.navbar{
-    height: 10vh;
+.navbar {
+    height: 12vh;
     width: 100vw;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 1rem;
-    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
 }
-.logoContainer{
+.logoContainer {
     height: 100%;
     display: flex;
     align-items: center;
     width: 30%;
 }
-.logo{
+.logo {
     height: 80%;
 }
-.navMenu{
+.navMenu {
     width: 50%;
     display: flex;
     justify-content: space-around;
     align-items: center;
     height: 100%;
 }
-.navMenu a{
+.navMenu a {
     display: flex;
     color: #1e5287;
     text-decoration: none;
     height: 100%;
     align-items: center;
 }
-.itemActive{
+.itemActive {
     border-bottom: 2px solid #1e5287;
 }

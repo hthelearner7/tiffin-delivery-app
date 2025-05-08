@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProviders } from "../../features/user/userSlice";
+// import { fetchProviders } from "../../features/service-providers/serviceProviderSlice";
 import LoaderComponent from "../../utils/Loader";
+import { fetchProviders } from "../../features/user/userSlice";
 
 const ProvidersList = () => {
     const dispatch = useDispatch();
-    const { providers } = useSelector((state) => state.user);
+    const { providers } = useSelector((state) => {
+        console.log("state1 => ", state);
+        return state.user;
+    });
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
@@ -24,6 +28,7 @@ const ProvidersList = () => {
     return (
         <div>
             <h1>Service Providers</h1>
+            <h2>hello</h2>
             <ul>
                 {providers.map((provider) => (
                     <li key={provider._id}>
