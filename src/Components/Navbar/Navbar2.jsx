@@ -33,9 +33,6 @@ function Navbar2() {
                 {/* Navigation Links */}
 
                 <div className={styles.navMenu}>
-                    <Link to="/service-provider/about" className={styles.item}>
-                        About Us
-                    </Link>
                     {user && (
                         <>
                             <Link

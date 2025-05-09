@@ -32,6 +32,8 @@ import PageOne from "./Pages/ServiceProvider/PageOne";
 import Reviews from "./Pages/Reviews/Reviews";
 import EditMenu from "./Pages/Edit-Menu/EditMenu";
 import ServiceProviderDashboard from "./Components/Dashboards/ServiceProviderDashboard";
+import DelSignUp from "./Pages/SignUp/DelSignUp";
+import DelPartner from "./Pages/DeliveryPartner/DelPartner";
 
 function App() {
     const { user, isLoading } = useSelector((store) => store.user);
@@ -67,7 +69,6 @@ function App() {
                         },
                         { path: "about", element: <AboutUs /> },
                         { path: "reviews", element: <Reviews /> },
-                        { path: "account", element: <Account /> },
                         { path: "edit-menu", element: <EditMenu /> },
                         {
                             path: "signin",
@@ -81,6 +82,17 @@ function App() {
                             ),
                         },
                         { path: "signUp", element: <SignUpServiceProvider /> },
+                    ],
+                },
+                {
+                    path: "delivery-partner",
+                    element: <DelPartner />,
+                    children: [
+                        {
+                            path: "signin",
+                            element: <SignIn />,
+                        },
+                        { path: "signUp", element: <DelSignUp /> },
                     ],
                 },
 

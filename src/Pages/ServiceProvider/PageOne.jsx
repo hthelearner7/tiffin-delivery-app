@@ -8,7 +8,9 @@ const PageOne = () => {
     const location = useLocation();
 
     useEffect(() => {
-        if (!user && location.pathname !== "/service-provider/signin") {
+        if (!user && location.pathname === "/service-provider/signUp") {
+            // console.log("do nothing");
+        } else if (!user && location.pathname !== "/service-provider/signin") {
             navigate("/service-provider/signin");
         } else if (user && location.pathname === "/service-provider") {
             navigate("/service-provider/dashboard");
