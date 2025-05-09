@@ -253,7 +253,7 @@ function SignUp() {
                         <p style={{ margin: "0" }}>
                             Already have an account as a Service Provider?
                         </p>
-                        <Link to="/service-provider-signin">
+                        <Link to="/service-provider/signin">
                             <Button
                                 color="blue"
                                 basic
