@@ -58,6 +58,11 @@ const userSlice = createSlice({
                 startDate,
             });
         },
+        updateDayOffEnabledOn(state, action) {
+            if (state.user) {
+                state.user.dayOffEnabledOn = action.payload;
+            }
+        },
     },
     extraReducers: (builder) => {
         builder
@@ -90,5 +95,6 @@ export const {
     setLoading,
     setError,
     subscribeToServiceProvider,
+    updateDayOffEnabledOn,
 } = userSlice.actions;
 export default userSlice.reducer;
