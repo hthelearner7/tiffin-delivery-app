@@ -1,19 +1,19 @@
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
 const PageOne = () => {
     const { user } = useSelector((store) => store.user);
     const navigate = useNavigate();
+    const location = useLocation();
 
     useEffect(() => {
-        console.log("user->", user);
-        if (!user) {
+        if (!user && location.pathname !== "/service-provider/signin") {
             navigate("/service-provider/signin");
-        } else {
+        } else if (user && location.pathname === "/service-provider") {
             navigate("/service-provider/dashboard");
         }
-    }, []);
+    }, [user, location.pathname]);
 
     return (
         <div>

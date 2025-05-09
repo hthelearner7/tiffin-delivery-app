@@ -95,8 +95,8 @@ export const getServiceProviderUser = async () => {
         });
         return response.data;
     } catch (error) {
-        throw (
-            error.response.data.message ||
+        throw new Error(
+            error?.response?.data?.message ||
             "Something went wrong during getServiceProviderUserApiCall"
         );
     }
