@@ -29,6 +29,9 @@ import TestApi from "./Pages/TestApp";
 import LoaderComponent from "./utils/Loader";
 import HomeServiceProvider from "./Pages/Home/HomeServiceProvider";
 import PageOne from "./Pages/ServiceProvider/PageOne";
+import Reviews from "./Pages/Reviews/Reviews";
+import EditMenu from "./Pages/Edit-Menu/EditMenu";
+import ServiceProviderDashboard from "./Components/Dashboards/ServiceProviderDashboard";
 
 function App() {
     const { user, isLoading } = useSelector((store) => store.user);
@@ -58,6 +61,14 @@ function App() {
                     path: "service-provider",
                     element: <PageOne />,
                     children: [
+                        {
+                            path: "dashboard",
+                            element: <ServiceProviderDashboard />,
+                        },
+                        { path: "about", element: <AboutUs /> },
+                        { path: "reviews", element: <Reviews /> },
+                        { path: "account", element: <Account /> },
+                        { path: "edit-menu", element: <EditMenu /> },
                         {
                             path: "signin",
 

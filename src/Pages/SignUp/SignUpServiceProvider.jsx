@@ -10,7 +10,7 @@ import {
     Divider,
 } from "semantic-ui-react";
 import styles from "./SignUp.module.css";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import LoaderComponent from "../../utils/Loader";
@@ -264,6 +264,12 @@ function SignUp() {
                         </Link>
                     </Grid.Row>
                 </Grid>
+
+                <div>
+                    <NavLink to={"/signUp"} style={{ fontSize: "1.2rem" }}>
+                        Sign Up As Customer
+                    </NavLink>
+                </div>
             </Segment>
         </Container>
     );

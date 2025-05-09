@@ -8,7 +8,7 @@ import {
     Segment,
 } from "semantic-ui-react";
 import styles from "./SignUp.module.css";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { signUp } from "../../services/authService";
 import { toast } from "react-toastify";
@@ -147,6 +147,14 @@ function SignUp() {
                         </Link>
                     </Grid.Row>
                 </Grid>
+                <div>
+                    <NavLink
+                        to={"/service-provider/signUp"}
+                        style={{ fontSize: "1.2rem", color: "orange" }}
+                    >
+                        Sign Up As Service Provider
+                    </NavLink>
+                </div>
             </Segment>
         </Container>
     );

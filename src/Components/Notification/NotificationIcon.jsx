@@ -2,9 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Icon } from "semantic-ui-react";
 import NotificationPanel from "./NotificationPanel";
 import styles from "./NotificationIcon.module.css";
-import { callGetNotificationsApi } from "../../services/customerService";
 import LoaderComponent from "../../utils/Loader";
-const NotificationIcon = () => {
+const NotificationIcon = ({ callApiFunction }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [loading, setLoading] = useState(false);
 
@@ -66,6 +65,8 @@ const NotificationIcon = () => {
         { title: "New Offer", message: "Flat 20% off on all subscriptions!" },
     ];
 
+    const [allNotifications, setAllNotifications] = useState(notifications);
+
     const handleIconClick = () => setIsOpen(true);
     const handleClose = () => setIsOpen(false);
 
@@ -73,7 +74,9 @@ const NotificationIcon = () => {
         const fetchNotifications = async () => {
             setLoading(true);
             try {
-                const res = await callGetNotificationsApi();
+                const res = await callApiFunction();
+                setAllNotifications(res?.notifications);
+                console.log(res);
             } catch (error) {
                 console.error("Failed to fetch notifications:", error);
             } finally {
@@ -99,7 +102,7 @@ const NotificationIcon = () => {
             <NotificationPanel
                 isOpen={isOpen}
                 onClose={handleClose}
-                notifications={notifications}
+                notifications={allNotifications}
             />
         </>
     );

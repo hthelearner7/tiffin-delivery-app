@@ -20,8 +20,8 @@ const NotificationPanel = ({ isOpen, notifications, onClose }) => {
                     {notifications.length > 0 ? (
                         notifications.map((notification, index) => (
                             <div key={index} className={styles.notification}>
-                                <h4>{notification.title}</h4>
-                                <p>{notification.message}</p>
+                                <h4>{notification.type}</h4>
+                                <p>{notification.notificationText}</p>
                             </div>
                         ))
                     ) : (

@@ -5,6 +5,7 @@ import styles from "./Navbar.module.css";
 import { useSelector } from "react-redux";
 import { signOut } from "../../services/authService";
 import NotificationIcon from "../Notification/NotificationIcon";
+import { callGetNotificationsApi } from "../../services/customerService";
 
 function Navbar() {
     const { user } = useSelector((store) => store.user);
@@ -59,7 +60,11 @@ function Navbar() {
                         </NavLink>
                     )}
 
-                    {user && <NotificationIcon />}
+                    {user && (
+                        <NotificationIcon
+                            callApiFunction={callGetNotificationsApi}
+                        />
+                    )}
 
                     <NavLink to={user ? "/" : "/signin"}>
                         <div

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
     Container,
     Form,
@@ -111,6 +111,20 @@ function SignIn({ role = "User", signUpLink = "/signup", signIn }) {
                         </Link>
                     </Grid.Row>
                 </Grid>
+                <div>
+                    {role === "User" ? (
+                        <NavLink
+                            to={"/service-provider/signin"}
+                            style={{ fontSize: "1.2rem" }}
+                        >
+                            Sign In As Service Provider
+                        </NavLink>
+                    ) : (
+                        <NavLink to={"/signin"} style={{ fontSize: "1.2rem" }}>
+                            Sign In As User
+                        </NavLink>
+                    )}
+                </div>
             </Segment>
         </Container>
     );
