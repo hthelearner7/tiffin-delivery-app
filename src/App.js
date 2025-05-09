@@ -34,6 +34,8 @@ import EditMenu from "./Pages/Edit-Menu/EditMenu";
 import ServiceProviderDashboard from "./Components/Dashboards/ServiceProviderDashboard";
 import DelSignUp from "./Pages/SignUp/DelSignUp";
 import DelPartner from "./Pages/DeliveryPartner/DelPartner";
+import { callDeliverySignInApi } from "./services/deliveryPartnerService";
+import DeliveryPartnerDashboard from "./Components/Dashboards/DeliveryPartnerDashboard";
 
 function App() {
     const { user, isLoading } = useSelector((store) => store.user);
@@ -90,9 +92,19 @@ function App() {
                     children: [
                         {
                             path: "signin",
-                            element: <SignIn />,
+                            element: (
+                                <SignIn
+                                    role="delivery-partner"
+                                    signUpLink="/delivery-partner/signUp"
+                                    signIn={callDeliverySignInApi}
+                                />
+                            ),
                         },
                         { path: "signUp", element: <DelSignUp /> },
+                        {
+                            path: "dashboard",
+                            element: <DeliveryPartnerDashboard />,
+                        },
                     ],
                 },
 

@@ -30,6 +30,8 @@ function SignIn({ role = "User", signUpLink = "/signup", signIn }) {
             if (response) {
                 if (role === "User") {
                     navigate("/");
+                } else if (role === "delivery-partner") {
+                    navigate("/delivery-partner");
                 } else {
                     navigate("/service-provider");
                 }
@@ -46,9 +48,9 @@ function SignIn({ role = "User", signUpLink = "/signup", signIn }) {
     useEffect(() => {
         if (user) {
             if (role === "User") {
-                alert("hello");
-
                 navigate("/");
+            } else if (role === "delivery-partner") {
+                navigate("/delivery-partner");
             } else {
                 navigate("/service-provider");
             }

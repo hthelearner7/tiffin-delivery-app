@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { getUser } from "../../services/authService";
 import { getServiceProviderUser } from "../../services/serviceProviderService";
+import { callDeliveryGetUserApi } from "../../services/deliveryPartnerService";
 
 const initialState = {
     user: null,
@@ -21,6 +22,15 @@ export const fetchServiceProviderUser = createAsyncThunk(
         const response = await getServiceProviderUser();
         console.log("response", response);
         return response.user;
+    }
+);
+
+export const fetchDeliveryPartnerUser = createAsyncThunk(
+    "user/fetchDeliveryPartnerUser",
+    async () => {
+        const response = await callDeliveryGetUserApi();
+        console.log("response", response);
+        return response;
     }
 );
 
@@ -83,6 +93,17 @@ const userSlice = createSlice({
                 state.isLoading = false;
             })
             .addCase(fetchServiceProviderUser.rejected, (state, action) => {
+                state.isAuthenticated = false;
+                state.error = action.error.message;
+            })
+
+            .addCase(fetchDeliveryPartnerUser.fulfilled, (state, action) => {
+                console.log("action", action);
+                state.user = action.payload;
+                state.isAuthenticated = true;
+                state.isLoading = false;
+            })
+            .addCase(fetchDeliveryPartnerUser.rejected, (state, action) => {
                 state.isAuthenticated = false;
                 state.error = action.error.message;
             });
