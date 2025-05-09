@@ -1,6 +1,10 @@
 import axios from "axios";
 import { logoutUser, setLoading, setUser } from "../features/user/userSlice";
 import { toast } from "react-toastify";
+import {
+    setCustomerDropOffDetails,
+    setRestaurantPickUpDetails,
+} from "../features/delivery/deliverySlice";
 
 const API_URL = "http://localhost:4000/api/delivery";
 // 1. Sign Up API Call
@@ -76,19 +80,21 @@ export const callDeliveryGetUserApi = async () => {
 
 // 5. Get Delivery Details
 export const callDeliveryDashboardDataApi = async (dispatch) => {
-    // dispatch(setLoading(true));
-
     try {
         const response = await axios.get(`${API_URL}/dashboard`, {
             withCredentials: true,
         });
 
         console.log(response);
+        dispatch(
+            setRestaurantPickUpDetails(response?.data?.restaurantPickUpDetails)
+        );
+        dispatch(
+            setCustomerDropOffDetails(response?.data?.customerDropOffDetails)
+        );
 
         return response.data;
     } catch (error) {
         toast.error("Something went wrong during callDeliveryDashboardDataApi");
-    } finally {
-        dispatch(setLoading(false));
     }
 };
