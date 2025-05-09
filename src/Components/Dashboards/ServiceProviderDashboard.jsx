@@ -4,26 +4,17 @@ import { Button } from "semantic-ui-react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { callEnableDayOffApi } from "../../services/serviceProviderService"; // adjust path as needed
+import DayOffButton from "../DayOffButton/DayOffButton";
 
 const ServiceProviderDashboard = () => {
     const navigate = useNavigate();
-
-    const handleDayOff = async () => {
-        await callEnableDayOffApi();
-    };
 
     return (
         <div className={styles.dashboard}>
             <h2 className={styles.heading}>Welcome to Your Dashboard</h2>
 
             <div className={styles.actionsGrid}>
-                <Button
-                    className={styles.actionBtn}
-                    color="red"
-                    onClick={handleDayOff}
-                >
-                    Mark Today as Day Off
-                </Button>
+                <DayOffButton />
 
                 <Button
                     className={styles.actionBtn}

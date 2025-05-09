@@ -126,10 +126,20 @@ export async function callEnableDayOffApi() {
             {}, // send empty body
             { withCredentials: true }
         );
-        return response.data;
+        if (response.status === 200) {
+            toast.success("Day off successfully enabled.");
+        }
+        if (response.status === 400) {
+            toast.error(response?.message);
+        }
+        return response;
     } catch (error) {
+        console.log(error);
+        
+        console.log(error?.response?.data?.message);
+
+        toast.error(error?.data?.message || "something went wrong");
         console.error("Day off error:", error.response?.data || error.message);
-        throw error;
     }
 }
 // 7. getAllNotifications

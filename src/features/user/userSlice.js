@@ -19,6 +19,7 @@ export const fetchServiceProviderUser = createAsyncThunk(
     "user/fetchServiceProviderUser",
     async () => {
         const response = await getServiceProviderUser();
+        console.log("response", response);
         return response.user;
     }
 );
