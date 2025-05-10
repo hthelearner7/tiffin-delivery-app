@@ -32,7 +32,7 @@ const RootLayout = () => {
                 }
             };
             fetchServiceProvider();
-            dispatch(fetchServiceProviderUser());
+            // dispatch(fetchServiceProviderUser());
         } else if (location.pathname.startsWith("/delivery-partner")) {
             const fetchDeliveryPartner = async () => {
                 try {

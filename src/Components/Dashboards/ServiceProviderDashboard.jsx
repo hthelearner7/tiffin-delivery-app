@@ -31,14 +31,6 @@ const ServiceProviderDashboard = () => {
                 >
                     Go to Account
                 </Button>
-
-                <Button
-                    className={styles.actionBtn}
-                    color="teal"
-                    onClick={() => navigate("/service-provider/notifications")}
-                >
-                    Check Notifications
-                </Button>
             </div>
         </div>
     );

@@ -84,6 +84,7 @@ function App() {
                             ),
                         },
                         { path: "signUp", element: <SignUpServiceProvider /> },
+                        { path: "account", element: <Account /> },
                     ],
                 },
                 {

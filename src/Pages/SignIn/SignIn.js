@@ -115,12 +115,21 @@ function SignIn({ role = "User", signUpLink = "/signup", signIn }) {
                 </Grid>
                 <div>
                     {role === "User" ? (
-                        <NavLink
-                            to={"/service-provider/signin"}
-                            style={{ fontSize: "1.2rem" }}
-                        >
-                            Sign In As Service Provider
-                        </NavLink>
+                        <>
+                            <NavLink
+                                to={"/service-provider/signin"}
+                                style={{ fontSize: "1.2rem" }}
+                            >
+                                Sign In As Service Provider
+                            </NavLink>
+                            <br />
+                            <NavLink
+                                to={"/delivery-partner/signin"}
+                                style={{ fontSize: "1.2rem" }}
+                            >
+                                Sign In As Delivery Partner
+                            </NavLink>
+                        </>
                     ) : (
                         <NavLink to={"/signin"} style={{ fontSize: "1.2rem" }}>
                             Sign In As User

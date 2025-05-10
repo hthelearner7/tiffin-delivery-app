@@ -55,12 +55,12 @@ function Navbar2() {
                                 Account
                             </Link>
 
-                            <Link
+                            {/* <Link
                                 to="/service-provider/edit-menu"
                                 className={styles.item}
                             >
                                 Edit Menu
-                            </Link>
+                            </Link> */}
                         </>
                     )}
                 </div>

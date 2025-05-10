@@ -150,9 +150,16 @@ function SignUp() {
                 <div>
                     <NavLink
                         to={"/service-provider/signUp"}
-                        style={{ fontSize: "1.2rem", color: "orange" }}
+                        style={{ fontSize: "1.2rem" }}
                     >
                         Sign Up As Service Provider
+                    </NavLink>
+                    <br />
+                    <NavLink
+                        to={"/delivery-partner/signUp"}
+                        style={{ fontSize: "1.2rem" }}
+                    >
+                        Sign Up As Delivery Partner
                     </NavLink>
                 </div>
             </Segment>
